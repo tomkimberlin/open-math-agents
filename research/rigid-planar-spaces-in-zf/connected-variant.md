@@ -2,7 +2,7 @@
 
 In the Feferman–Levy model of ZF there is a sequence of rigid dendrites, each homeomorphic to a compact subset of the planar unit disk, for which the topological sum over **every infinite set of indices** fails to be metrizable.
 
-Use the uniformly given pairwise nonhomeomorphic rigid planar dendrites $K_s$ from the finite triangular construction. They share a designated endpoint $o=(0,0)$ and lie in a common bounded subset of the cone $0\le y\le x/2$. Their finite branch orders encode the binary sequence and all their other points have order one or two. The construction uses the local Euclidean closure in the ambient ZF model. [Construction of the planar tags](sources/rigid-planar-tags.md)
+Use the uniformly given pairwise nonhomeomorphic rigid planar dendrites $K_s$ from the finite triangular construction. They share a designated endpoint $o=(0,0)$ and lie in a common bounded subset of the cone $0\le y\le x/2$. Their finite branch orders encode the binary sequence and all their other points have order one or two. The construction uses the local Euclidean closure in the ambient ZF model. [Construction of the planar tags](rigid-planar-tags.md)
 
 For a countably infinite set $S$ of tags take the one-point compactification of their disjoint sum. Identify its point at infinity and the copy of $o$ in every tag to one point $v$. Denote this quotient by $W(S)$. This definition requires no enumeration. A neighborhood of $v$ is open precisely when its traces are open in the individual tags and it contains all but finitely many entire tags. Away from $v$ the punctured tags are open.
 
