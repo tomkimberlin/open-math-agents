@@ -1,0 +1,38 @@
+# Uniform computability of real and complex K⁰
+
+Given an explicitly listed finite simplicial complex X of any dimension, one can compute the invariant factors of both KU⁰(X) and KO⁰(X). The proof below combines a published homotopy-group algorithm with Bott periodicity. The polynomial-time question with dimension part of the input remains open in this argument.
+
+## An algorithm in arbitrary dimension
+
+Filakovský and Vokřínek compute the group of pointed homotopy classes [ΣA,Y]₍*₎ for finite pointed simplicial sets A and simply connected finite Y. Their Theorem B and Definition 5.6 in the preprint describe the output as a fully effective polycyclic group with a computable finite presentation. This computes the group operation and the relations between generators. [Peer-reviewed paper, *Foundations of Computational Mathematics* 20 (2020), 311–330](https://doi.org/10.1007/s10208-019-09419-x) and [authors’ preprint, pp. 1, 7–10](https://arxiv.org/pdf/1312.2337).
+
+Adjoin a disjoint basepoint to X and let d be its dimension, setting d=0 for the empty input. For a pointed space W, clutching gives K̃U⁻¹(W) = [W,U]₍*₎ and K̃O⁻¹(W) = [W,O]₍*₎ for the stable unitary and orthogonal groups. The suspension isomorphisms and Bott periodicity give
+
+\[
+ KU^0(X)=[\Sigma^3 X_+,U]_* ,\qquad KO^0(X)=[\Sigma^7 X_+,O]_* .
+\]
+
+Indeed these expressions compute K̃U⁻⁴(X₊) and K̃O⁻⁸(X₊). All displayed identifications are additive. The addition used by the mapping algorithm is induced by pinching the suspension. In any reduced cohomology theory the suspension pinch also gives the addition on reduced cohomology classes of a suspension, by the wedge axiom. No multiplication table for a triangulated Lie group is needed. The formula applies to disconnected and empty X. [Bott, *The stable homotopy of the classical groups*, Ann. Math. 70 (1959), 313–337](https://doi.org/10.2307/1970106) and [Atiyah, *K-theory and reality*, §2](https://doi.org/10.1093/qmath/17.1.367).
+
+Take N = d+10 for both cases. From U(j+1)/U(j)=S²ʲ⁺¹ and SO(j+1)/SO(j)=Sʲ, the finite inclusions U(N)→U and SO(N)→SO are respectively 2N-connected and (N−1)-connected. Both bounds exceed the dimension of the associated suspended source. Cellular obstruction theory therefore gives the same based mapping group at these finite stages. The two suspended sources are simply connected. In the unitary case the based homeomorphism U(N) ≅ SU(N)×S¹ follows by multiplying by diag(det(U)⁻¹,1,…,1), and maps from this source to S¹ are null. In the orthogonal case maps into O land in its identity component SO. All based maps and based homotopies to SO(N) lift uniquely to its universal double cover Spin(N). Thus use the simply connected finite targets SU(N) and Spin(N).
+
+To produce the target as N varies, triangulate the compact semialgebraic sets SU(N) and SO(N), defined by matrix equations over the integers after taking real and imaginary coordinates. A marked identity may be included among the compatible subsets. To produce the universal cover of the triangulated SO(N), compute a nonzero class of H¹(SO(N);ℤ/2)=ℤ/2 by linear algebra. A representing cocycle specifies the connected double cover by attaching two lifts of each simplex, with the edge shifts prescribed by the cocycle. Since π₁(SO(N))=ℤ/2 for N≥3, this is the universal cover. The input suspensions are effective finite pointed simplicial sets, for example using the reduced simplicial suspension. The target construction need only terminate. [Basu and Karisani, *Efficient simplicial replacement of semialgebraic sets*, §1.1 on the triangulation algorithm](https://doi.org/10.1017/fms.2023.36).
+
+Apply the homotopy algorithm with A = Σ²X₊ or Σ⁶X₊ and its corresponding target. Compute the exponent-sum matrix of a finite presentation. Its Smith normal form gives the isomorphism type of the abelianization, which is the required group since these mapping groups are abelian. The free ranks include virtual rank on each component. To compute p-adic complex K⁰, retain the free rank and the p-parts of the nonzero finite invariant factors. Taking the p-adic completion of a finitely generated abelian group gives exactly this decomposition over ℤₚ. [Storjohann, Theorem 12](https://cr.yp.to/bib/1998/storjohann.pdf#page=19).
+
+For finite X the suspension spectrum of X₊ is dualizable, so completion of the
+complex K-theory spectrum gives the ordinary p-adic completion on these finitely
+generated degree-zero groups. Equivalently, the possible contribution from
+the p-power Tate module of KU¹(X) vanishes by finite generation.
+
+## A separate bound for each fixed source dimension
+
+For clarity, a different published algorithm ensures polynomial time in each fixed dimension bound b. Choose a fixed t ≥ b+2 divisible by 8. Bott periodicity identifies each group with pointed maps from ΣᵗX₊ to B = BU or BO. The domain has only its basepoint in dimensions below t. The (t−1)st Postnikov truncation of B and its loop space admit only the null based homotopy class from this domain, by cellular obstruction theory. Thus maps lift uniquely up to homotopy to the (t−1)-connected cover B⟨t⟩. One may first take BSO in the real case since the suspended domain is simply connected.
+
+For fixed b choose a finite simplicial complex Y homotopy equivalent to the (b+t+1)-skeleton of a finite-type CW model of B⟨t⟩. Such a finite-type model exists by the usual cellular construction of a highly connected approximation. Start with a point and use CW approximation by adjoining cells to obtain the prescribed homotopy groups in successive degrees. Only finitely many are required in any degree because the homotopy groups of B and those of simply connected finite complexes are finitely generated. The resulting target Y is still (t−1)-connected and induces the same maps and homotopies out of the suspended source. Its finite description is constant for this b.
+
+The source has dimension ≤ b+t ≤ 2t−2. The stable-range algorithm of Čadek et al. computes the finitely generated abelian mapping group in polynomial time for fixed t under exactly these connectivity and dimension hypotheses. Its canonical stable group operation agrees with suspension pinch. For fixed t one can form ΣᵗX₊ in polynomial size, for instance by ordinary simplicial suspensions with their basepoint arcs collapsed in the pointed simplicial-set model. This gives a polynomial-time algorithm for each fixed b, including the completed groups by integer division. The fixed target and polynomial may depend on b. [Čadek et al., *Polynomial-time computation of homotopy groups and Postnikov systems in fixed dimension*, SIAM J. Comput. 43 (2014), 1728–1780](https://doi.org/10.1137/120899029) and [Čadek et al., explicit generators and relations](https://doi.org/10.1137/1.9781611973099.1).
+
+## Integral calculation through dimension five
+
+For dim X ≤ 5, the map BU→K(ℤ,2)×K(ℤ,4) given by c₁ and c₂ classifies stable rank-zero virtual bundles as a set. It induces isomorphisms on π₂ and π₄ since the Chern class of a Bott generator on S²ⁱ generates a subgroup of index (i−1)! for i=1,2. All other positive homotopy groups through degree five vanish, and the target has π₆=0. Thus this map is 6-connected, which gives bijectivity on pointed maps out of dimensions ≤5. Applying the same statement componentwise with the rank produces the unreduced answer. Whitney sum gives the cross term a∪a′ in (a,b)+(a′,b′)=(a+a′,b+b′+a∪a′), including for virtual bundles by multiplicativity of total Chern class. [Hatcher, *Vector Bundles and K-Theory*, Proposition 4.3 and Corollary 4.4](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf#page=114).
