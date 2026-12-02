@@ -1,0 +1,15 @@
+import CertHelpers
+namespace LightsOutBounds.N16
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem part_4 : Infeasible signs 6 parity (traceBox 6 0x1adacc41ea99752a8 bounds) :=
+  verifyChunk neg packedRows rows_correct 6 parity _ 0x101333102022238031232127122221112107320331222027332761377277 0xbcb9995cacaaa9ac9ba9a5abbaaaabbbabc99ac55baaaca999abcb9b9a9b 0x80c116bb6104ae402d1
+    #[
+  0xa36023412261b200808,
+  0x683500201c8468578378e480e14b8ba03c8ee00e2291290a90128a90a92e90ee01280684680b81080481788912912e00200481a3493094c6625,
+  0xa05440c0208620808,
+  0x10185208158486002090e08622051489260b80c2f000188a8108804363619,
+  0x81405050021402844701c0e0042001020400a180c134081c862717
+]
+    (by decide +kernel) (by decide +kernel)
+end LightsOutBounds.N16

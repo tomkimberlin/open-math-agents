@@ -1,0 +1,2 @@
+OMA.solution : OMA.R_oeis_a353071_R1.H3
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
