@@ -1,0 +1,24 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Formal Conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Left to Solve reductions 3e75fae8411eb591585063c34d4fb4ec5b1dbcbe
+Checking FormalConjectures/ErdosProblems/23
+Checking OMAReductions/R_Erdos23_erdos_23_R1
+Checking OMAReductions/R_Erdos23_erdos_23_R2
+Checking CutEstimates
+Checking Petersen
+'OMA.Erdos23Petersen.palette_triangle_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos23Petersen.palette_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos23Petersen.fractional_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos23Petersen.petersen_H1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos23Petersen.multicoloring_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos23Petersen.petersen_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Clebsch
+'OMA.Erdos23Petersen.clebsch_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Parameterized
+'OMA.Erdos23Petersen.parameterized_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniformBlowUp
+'Erdos23BlowUp.desk_h1_iff_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23BlowUp.beta_blowUp_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23BlowUp.exact_of_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 11 axiom reports.
