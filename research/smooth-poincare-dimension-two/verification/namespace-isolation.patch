@@ -1,0 +1,2147 @@
+--- a/ClassificationAdapter.lean
++++ b/ClassificationAdapter.lean
+@@ -5,7 +5,7 @@
+ /-! Relate the SF Lean classifier to the OMA polygon presentation. The explicit
+ identification of the two polygon relations is adapted from the accepted OMA R4.H2 proof. -/
+ 
+-open Set Complex LeanEval.Topology.ClassificationOfSurfaces
++open Set Complex OMAImportedSF.Topology.ClassificationOfSurfaces
+ namespace OMA.SurfaceExclusions
+ 
+ /-- The benchmark's output at small universes, where the OMA reduction needs it. -/
+--- a/ClassificationOfSurfaces/CanonicalCoordinates.lean
++++ b/ClassificationOfSurfaces/CanonicalCoordinates.lean
+@@ -15,7 +15,7 @@
+ five canonical pairing families into the corresponding trusted equivalence closure.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces.NormalForm
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces.NormalForm
+ 
+ open Complex
+ open SurfaceCellComplex
+@@ -452,4 +452,4 @@
+     (Relation.EqvGen.rel _ _
+       (NonOrientableRel.c (p := p) t (Fin.rev j)))
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces.NormalForm
++end OMAImportedSF.Topology.ClassificationOfSurfaces.NormalForm
+--- a/ClassificationOfSurfaces/CanonicalGeneratorMaps.lean
++++ b/ClassificationOfSurfaces/CanonicalGeneratorMaps.lean
+@@ -14,7 +14,7 @@
+ to the canonical quotient spaces.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces.NormalForm
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces.NormalForm
+ 
+ open Complex
+ open SurfaceCellComplex
+@@ -298,4 +298,4 @@
+     (fun _ _ hxy ↦ nonOrientableGenerator_to_eqvGen hp hxy)
+     (fun _ _ hxy ↦ nonOrientableRel_to_polygonEqvGen hp hxy)
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces.NormalForm
++end OMAImportedSF.Topology.ClassificationOfSurfaces.NormalForm
+--- a/ClassificationOfSurfaces/CanonicalPairings.lean
++++ b/ClassificationOfSurfaces/CanonicalPairings.lean
+@@ -15,7 +15,7 @@
+ orders. The free `h` dart in each boundary block occurs only once and contributes no gluing.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace NormalForm
+@@ -843,4 +843,4 @@
+ end NormalForm
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/CanonicalWords.lean
++++ b/ClassificationOfSurfaces/CanonicalWords.lean
+@@ -20,7 +20,7 @@
+ defined in `LeanEval/ChallengeDeps.lean` by the canonical realization layer.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -491,4 +491,4 @@
+ 
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/CellComplex.lean
++++ b/ClassificationOfSurfaces/CellComplex.lean
+@@ -15,7 +15,7 @@
+ and theorem boundaries match the Moise/PL blueprint.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -520,4 +520,4 @@
+ 
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/CellComplexQuotient.lean
++++ b/ClassificationOfSurfaces/CellComplexQuotient.lean
+@@ -23,7 +23,7 @@
+ derives its orbit conditions from `IsSurfaceValid`.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace SurfaceCellComplex
+@@ -599,4 +599,4 @@
+ end SurfaceCellComplex
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/DiskSquare.lean
++++ b/ClassificationOfSurfaces/DiskSquare.lean
+@@ -16,7 +16,7 @@
+ frontier of a bounded convex disk is extended across `PolygonCell`.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ open Complex
+ open Metric Bornology Filter Set
+@@ -3252,4 +3252,4 @@
+ 
+ end DiskSquare
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/EvalStatement.lean
++++ b/ClassificationOfSurfaces/EvalStatement.lean
+@@ -14,7 +14,7 @@
+ 
+ open scoped Manifold
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -56,4 +56,4 @@
+ 
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/FiniteCyclicCancellation.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicCancellation.lean
+@@ -14,7 +14,7 @@
+ one P1 contraction, and one one-sided P2 merge cancel the pair.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -915,4 +915,4 @@
+ 
+ end FiniteCyclicPresentation
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicCanonical.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicCanonical.lean
+@@ -19,7 +19,7 @@
+ the Lean-Eval representatives.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ open SurfaceCellComplex
+ 
+@@ -213,4 +213,4 @@
+ 
+ end NormalForm
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicCanonicalRealization.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicCanonicalRealization.lean
+@@ -18,7 +18,7 @@
+ Lean-Eval relation.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ open SurfaceCellComplex
+ 
+@@ -680,4 +680,4 @@
+ 
+ end NormalForm
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicCrosscap.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicCrosscap.lean
+@@ -19,7 +19,7 @@
+ ordinary signed edge relabeling.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -358,4 +358,4 @@
+ 
+ end FiniteCyclicPresentation
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicDerivedRewrites.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicDerivedRewrites.lean
+@@ -18,7 +18,7 @@
+ These lemmas keep intermediate validity witnesses out of the public derived-chain APIs.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -982,4 +982,4 @@
+ 
+ end FiniteCyclicPresentation
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicDyck.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicDyck.lean
+@@ -19,7 +19,7 @@
+ side-condition available when the displayed two darts are the two occurrences of an inner edge.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -340,4 +340,4 @@
+ 
+ end FiniteCyclicPresentation
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicFaceMerge.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicFaceMerge.lean
+@@ -14,7 +14,7 @@
+ nondegenerate cuts and the one-sided monogon case.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -978,4 +978,4 @@
+ 
+ end FiniteCyclicPresentation
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicMoveRealization.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicMoveRealization.lean
+@@ -15,7 +15,7 @@
+ certificates do not need to pass the primitive invariance proofs explicitly.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -46,4 +46,4 @@
+ 
+ end FiniteCyclicPresentation
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicMoves.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicMoves.lean
+@@ -24,7 +24,7 @@
+ subdivision implies move equivalence, but no converse or confluence theorem is asserted here.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -296,4 +296,4 @@
+ 
+ end FiniteCyclicPresentation
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicNormalization.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicNormalization.lean
+@@ -24,7 +24,7 @@
+ normalization chains.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -340,4 +340,4 @@
+ 
+ end FiniteCyclicPresentation
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicNormalizationResult.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicNormalizationResult.lean
+@@ -14,7 +14,7 @@
+ second project-owned spelling of the Eval representatives.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -126,4 +126,4 @@
+ 
+ end FiniteCyclicPresentation
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicP1.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicP1.lean
+@@ -28,7 +28,7 @@
+ isomorphism.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace FiniteCyclicPresentation
+@@ -567,4 +567,4 @@
+ end FiniteCyclicPresentation
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/FiniteCyclicP1Realization.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicP1Realization.lean
+@@ -14,7 +14,7 @@
+ homeomorphism required by P1, and radial extension gives the corresponding disk homeomorphism.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -1976,4 +1976,4 @@
+ 
+ end FiniteCyclicPresentation
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicP2.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicP2.lean
+@@ -27,7 +27,7 @@
+ reversing a cut exchange the two children exactly.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace FiniteCyclicPresentation
+@@ -1373,4 +1373,4 @@
+ end FiniteCyclicPresentation
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/FiniteCyclicP2DegenerateRealization.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicP2DegenerateRealization.lean
+@@ -14,7 +14,7 @@
+ swap transport that case to every ordinary-valid one-sided-degenerate cut.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -2035,4 +2035,4 @@
+ 
+ end FiniteCyclicPresentation
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicP2Realization.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicP2Realization.lean
+@@ -16,7 +16,7 @@
+ same side indices and no second formulation of P2 is introduced.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -3602,4 +3602,4 @@
+ 
+ end FiniteCyclicPresentation
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicPresentation.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicPresentation.lean
+@@ -35,7 +35,7 @@
+ `twoMonogonSphere` is the nonexceptional two-face model obtained by the book's P2 refinement.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -1159,4 +1159,4 @@
+ end FiniteCyclicPresentation
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/FiniteCyclicRealization.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicRealization.lean
+@@ -25,7 +25,7 @@
+ needed by this construction.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace FiniteCyclicPresentation
+@@ -441,4 +441,4 @@
+ end FiniteCyclicPresentation
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/FiniteCyclicReduction.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicReduction.lean
+@@ -14,7 +14,7 @@
+ of a suitably oriented cyclic boundary.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -1399,4 +1399,4 @@
+ 
+ end FiniteCyclicPresentation
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicSignedRealization.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicSignedRealization.lean
+@@ -19,7 +19,7 @@
+ polygonal quotients.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ open Complex
+ 
+@@ -598,4 +598,4 @@
+ 
+ end FiniteCyclicPresentation.SignedPresentationIso
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicSphereRealization.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicSphereRealization.lean
+@@ -15,7 +15,7 @@
+ comparison.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -387,4 +387,4 @@
+ 
+ end NormalForm
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicTerminalNormalization.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicTerminalNormalization.lean
+@@ -14,7 +14,7 @@
+ project-owned `NormalForm.canonicalPresentation`.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -3137,4 +3137,4 @@
+ 
+ end FiniteCyclicPresentation
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicTriangulation.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicTriangulation.lean
+@@ -17,7 +17,7 @@
+ `FiniteCyclicPresentation`.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -475,4 +475,4 @@
+ 
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/FiniteCyclicUnorientedRealization.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicUnorientedRealization.lean
+@@ -20,7 +20,7 @@
+ the cross-cap pseudo-rewrite, whose common P2 refinement reads one of its two faces backwards.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ open Complex
+ open scoped ComplexConjugate
+@@ -963,4 +963,4 @@
+ 
+ end FiniteCyclicPresentation
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicWordReduction.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicWordReduction.lean
+@@ -13,7 +13,7 @@
+ normalization and the connected-presentation result.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -7799,4 +7799,4 @@
+ 
+ end FiniteCyclicPresentation
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/FiniteCyclicWordReductionCore.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicWordReductionCore.lean
+@@ -16,7 +16,7 @@
+ the result is the agreed ordinary-valid two-monogon sphere presentation.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -7020,4 +7020,4 @@
+ 
+ end FiniteCyclicPresentation
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/GeometricTriangulationRealization.lean
++++ b/ClassificationOfSurfaces/GeometricTriangulationRealization.lean
+@@ -18,7 +18,7 @@
+ 
+ open Set Topology
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -1017,4 +1017,4 @@
+ 
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/LeanEval/ChallengeDeps.lean
++++ b/ClassificationOfSurfaces/LeanEval/ChallengeDeps.lean
+@@ -43,7 +43,7 @@
+ 
+ end Complex
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ open Complex Set
+ 
+@@ -74,4 +74,4 @@
+ 
+ 
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/Moise/AdaptiveControlledApproximation.lean
++++ b/ClassificationOfSurfaces/Moise/AdaptiveControlledApproximation.lean
+@@ -19,7 +19,7 @@
+ graph replacement into a pointwise controlled approximation.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -575,4 +575,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/AdaptiveFanAffine.lean
++++ b/ClassificationOfSurfaces/Moise/AdaptiveFanAffine.lean
+@@ -17,7 +17,7 @@
+ polygonal filling certificates.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -532,4 +532,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/AdaptiveFanComplex.lean
++++ b/ClassificationOfSurfaces/Moise/AdaptiveFanComplex.lean
+@@ -16,7 +16,7 @@
+ 
+ open scoped BigOperators
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -3210,4 +3210,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/AdaptiveOpenComplex.lean
++++ b/ClassificationOfSurfaces/Moise/AdaptiveOpenComplex.lean
+@@ -17,7 +17,7 @@
+ 
+ open scoped BigOperators
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -1757,4 +1757,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/AdaptiveOpenCover.lean
++++ b/ClassificationOfSurfaces/Moise/AdaptiveOpenCover.lean
+@@ -15,7 +15,7 @@
+ the neighborhoods first and reuse the conforming triangulation unchanged.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -139,4 +139,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/AdaptiveTileComplex.lean
++++ b/ClassificationOfSurfaces/Moise/AdaptiveTileComplex.lean
+@@ -20,7 +20,7 @@
+ overlaps and takes their locally finite union.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -419,4 +419,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/AdaptiveTriangulation.lean
++++ b/ClassificationOfSurfaces/Moise/AdaptiveTriangulation.lean
+@@ -14,7 +14,7 @@
+ finite intrinsic triangulation.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -431,4 +431,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/AmbientHomeomorph.lean
++++ b/ClassificationOfSurfaces/Moise/AmbientHomeomorph.lean
+@@ -14,7 +14,7 @@
+ file proves that pasting step independently of the particular triangulated patch.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -263,4 +263,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/Anchors.lean
++++ b/ClassificationOfSurfaces/Moise/Anchors.lean
+@@ -26,7 +26,7 @@
+ computation.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -352,4 +352,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/BoundaryInvariant.lean
++++ b/ClassificationOfSurfaces/Moise/BoundaryInvariant.lean
+@@ -19,7 +19,7 @@
+ 
+ open scoped Manifold
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -337,4 +337,4 @@
+ 
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/BrokenLine.lean
++++ b/ClassificationOfSurfaces/Moise/BrokenLine.lean
+@@ -27,7 +27,7 @@
+ the complement to be empty.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -208,4 +208,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/Brouwer.lean
++++ b/ClassificationOfSurfaces/Moise/Brouwer.lean
+@@ -28,7 +28,7 @@
+ contradicting `no_retraction_planeClosedUnitBall`.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -230,10 +230,10 @@
+     abel
+ 
+ instance :
+-    LeanEval.Topology.ClassificationOfSurfaces.InvarianceOfDomain.BrouwerFixedPoint Plane where
++    OMAImportedSF.Topology.ClassificationOfSurfaces.InvarianceOfDomain.BrouwerFixedPoint Plane where
+   brouwer_fixed_point := brouwer_fixed_point_planeClosedUnitBall
+ 
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/ChartExtraction.lean
++++ b/ClassificationOfSurfaces/Moise/ChartExtraction.lean
+@@ -27,7 +27,7 @@
+ open scoped Manifold
+ open Topology
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -737,4 +737,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/ChartInduction.lean
++++ b/ClassificationOfSurfaces/Moise/ChartInduction.lean
+@@ -14,7 +14,7 @@
+ 
+ open scoped Manifold
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -5812,4 +5812,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/ChartInductionCore.lean
++++ b/ClassificationOfSurfaces/Moise/ChartInductionCore.lean
+@@ -46,7 +46,7 @@
+ 
+ open scoped Manifold
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -6694,4 +6694,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/ChartPatch.lean
++++ b/ClassificationOfSurfaces/Moise/ChartPatch.lean
+@@ -15,7 +15,7 @@
+ Rado induction.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -629,4 +629,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/CommonSubdivision.lean
++++ b/ClassificationOfSurfaces/Moise/CommonSubdivision.lean
+@@ -13,7 +13,7 @@
+ hyperplane of every target triangle.  The resulting chambers lie in target triangles.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -973,4 +973,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/ConeExtension.lean
++++ b/ClassificationOfSurfaces/Moise/ConeExtension.lean
+@@ -21,7 +21,7 @@
+ on a triangle boundary.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -1375,4 +1375,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/DualConnectivity.lean
++++ b/ClassificationOfSurfaces/Moise/DualConnectivity.lean
+@@ -17,7 +17,7 @@
+ 
+ open scoped Manifold
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -247,4 +247,4 @@
+ 
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/ElementaryMove.lean
++++ b/ClassificationOfSurfaces/Moise/ElementaryMove.lean
+@@ -14,7 +14,7 @@
+ a PL homeomorphism of the diamond, and hence an ambient homeomorphism by identity extension.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -1075,4 +1075,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/EmbeddedComplexValence.lean
++++ b/ClassificationOfSurfaces/Moise/EmbeddedComplexValence.lean
+@@ -19,7 +19,7 @@
+ 
+ open scoped Manifold
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -371,4 +371,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/FacewiseComparison.lean
++++ b/ClassificationOfSurfaces/Moise/FacewiseComparison.lean
+@@ -35,7 +35,7 @@
+ radii; the resulting entry point is `exists_controlled_polygonalReplacement_of_comparison`.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -1404,4 +1404,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/FineSubdivision.lean
++++ b/ClassificationOfSurfaces/Moise/FineSubdivision.lean
+@@ -15,7 +15,7 @@
+ Every chamber meeting the corresponding smaller ball is trapped in the resulting rectangle.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -345,4 +345,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/FinitePLHomeomorph.lean
++++ b/ClassificationOfSurfaces/Moise/FinitePLHomeomorph.lean
+@@ -14,7 +14,7 @@
+ and pullback make these witnesses closed under symmetry and composition.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -536,4 +536,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/FreeTriangle.lean
++++ b/ClassificationOfSurfaces/Moise/FreeTriangle.lean
+@@ -17,7 +17,7 @@
+ to exactly one triangle, hence a free triangle that can be removed by a supported ambient move.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -1735,4 +1735,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/FreeTriangleMove.lean
++++ b/ClassificationOfSurfaces/Moise/FreeTriangleMove.lean
+@@ -13,7 +13,7 @@
+ supplies the small positive thickness required by the relative polygonal Schoenflies theorem.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -1152,4 +1152,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/FrontierGlue.lean
++++ b/ClassificationOfSurfaces/Moise/FrontierGlue.lean
+@@ -15,7 +15,7 @@
+ argument from the later complex bookkeeping.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -342,4 +342,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/GeometricTriangulation.lean
++++ b/ClassificationOfSurfaces/Moise/GeometricTriangulation.lean
+@@ -78,7 +78,7 @@
+   · exact hxU hxU'
+   · exact hxV hxV'
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -691,4 +691,4 @@
+ 
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/GraphPolygonalization.lean
++++ b/ClassificationOfSurfaces/Moise/GraphPolygonalization.lean
+@@ -15,7 +15,7 @@
+ remaining pairwise-disjoint compact arcs.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -3090,4 +3090,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/GraphRefinement.lean
++++ b/ClassificationOfSurfaces/Moise/GraphRefinement.lean
+@@ -13,7 +13,7 @@
+ of the graph and every mark is a vertex of that subdivision.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -709,4 +709,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/GraphSubdivision.lean
++++ b/ClassificationOfSurfaces/Moise/GraphSubdivision.lean
+@@ -15,7 +15,7 @@
+ subdivision of the graph.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -1071,4 +1071,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/HalfPlanePolygon.lean
++++ b/ClassificationOfSurfaces/Moise/HalfPlanePolygon.lean
+@@ -14,7 +14,7 @@
+ that half-plane, its bounded Schoenflies filling stays there as well.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -131,4 +131,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/IntrinsicCellwiseExtension.lean
++++ b/ClassificationOfSurfaces/Moise/IntrinsicCellwiseExtension.lean
+@@ -16,7 +16,7 @@
+ it is not stored as an extra compatibility assumption.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -988,4 +988,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/IntrinsicComplex.lean
++++ b/ClassificationOfSurfaces/Moise/IntrinsicComplex.lean
+@@ -18,7 +18,7 @@
+ be installed as a subdivision by bookkeeping alone.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -921,4 +921,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/IntrinsicFaceBoundary.lean
++++ b/ClassificationOfSurfaces/Moise/IntrinsicFaceBoundary.lean
+@@ -16,7 +16,7 @@
+ resulting simple polygonal cycle.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -934,4 +934,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/IntrinsicFaceExtension.lean
++++ b/ClassificationOfSurfaces/Moise/IntrinsicFaceExtension.lean
+@@ -16,7 +16,7 @@
+ that it is PL is kept as a separate obligation.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -1057,4 +1057,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/IntrinsicFaceFilling.lean
++++ b/ClassificationOfSurfaces/Moise/IntrinsicFaceFilling.lean
+@@ -15,7 +15,7 @@
+ it by a finite PL homeomorphism, without changing any shared-edge boundary values.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -87,4 +87,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/IntrinsicFaceModel.lean
++++ b/ClassificationOfSurfaces/Moise/IntrinsicFaceModel.lean
+@@ -14,7 +14,7 @@
+ source-side bridge used to apply the already proved polygonal Schoenflies extension cellwise.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -599,4 +599,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/IntrinsicFineSubdivision.lean
++++ b/ClassificationOfSurfaces/Moise/IntrinsicFineSubdivision.lean
+@@ -14,7 +14,7 @@
+ open-subcomplex extraction used in the compact form of Moise Chapter 8, Theorem 2.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -632,4 +632,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/IntrinsicGraphApproximation.lean
++++ b/ClassificationOfSurfaces/Moise/IntrinsicGraphApproximation.lean
+@@ -14,7 +14,7 @@
+ embedded arcs admit uniform disjoint vertex disks and nonincident edge tubes.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -1717,4 +1717,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/IntrinsicGraphPL.lean
++++ b/ClassificationOfSurfaces/Moise/IntrinsicGraphPL.lean
+@@ -14,7 +14,7 @@
+ in the source arrangement makes the closed subsegment an exact finite subcomplex.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -1136,4 +1136,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/IntrinsicMarkedFan.lean
++++ b/ClassificationOfSurfaces/Moise/IntrinsicMarkedFan.lean
+@@ -18,7 +18,7 @@
+ 
+ open scoped BigOperators
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -3410,4 +3410,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/IntrinsicMidpointSubdivision.lean
++++ b/ClassificationOfSurfaces/Moise/IntrinsicMidpointSubdivision.lean
+@@ -15,7 +15,7 @@
+ faces.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -1391,4 +1391,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/IntrinsicSubdivision.lean
++++ b/ClassificationOfSurfaces/Moise/IntrinsicSubdivision.lean
+@@ -16,7 +16,7 @@
+ homeomorphisms.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -294,4 +294,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/LineSubdivision.lean
++++ b/ClassificationOfSurfaces/Moise/LineSubdivision.lean
+@@ -17,7 +17,7 @@
+ signs at the endpoints of an edge, its zero gives the new subdivision vertex on that edge.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -4049,4 +4049,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/LocallyFiniteCellwiseExtension.lean
++++ b/ClassificationOfSurfaces/Moise/LocallyFiniteCellwiseExtension.lean
+@@ -15,7 +15,7 @@
+ maps form a genuine locally finite triangle complex in the plane.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -699,4 +699,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/LocallyFiniteControlledApproximation.lean
++++ b/ClassificationOfSurfaces/Moise/LocallyFiniteControlledApproximation.lean
+@@ -14,7 +14,7 @@
+ fills every face, and local finiteness glues the fillings into a homeomorphism of supports.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -891,4 +891,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/LocallyFiniteFaceBoundary.lean
++++ b/ClassificationOfSurfaces/Moise/LocallyFiniteFaceBoundary.lean
+@@ -15,7 +15,7 @@
+ literally the same replacement arc, so adjacent face fillings will have identical boundaries.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -954,4 +954,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/LocallyFiniteFaceExtension.lean
++++ b/ClassificationOfSurfaces/Moise/LocallyFiniteFaceExtension.lean
+@@ -16,7 +16,7 @@
+ applying polygonal Schoenflies face by face.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -993,4 +993,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/LocallyFiniteFaceFilling.lean
++++ b/ClassificationOfSurfaces/Moise/LocallyFiniteFaceFilling.lean
+@@ -13,7 +13,7 @@
+ finite PL homeomorphism without changing its shared-edge boundary values.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -80,4 +80,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/LocallyFiniteFaceModel.lean
++++ b/ClassificationOfSurfaces/Moise/LocallyFiniteFaceModel.lean
+@@ -15,7 +15,7 @@
+ triangle. The cyclic sides are carried exactly to the corresponding standard polygon sides.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -624,4 +624,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/LocallyFiniteGraphApproximation.lean
++++ b/ClassificationOfSurfaces/Moise/LocallyFiniteGraphApproximation.lean
+@@ -19,7 +19,7 @@
+ closed, which is the only compactness input needed for this pointwise construction.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -3350,4 +3350,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/LocallyFiniteGraphPL.lean
++++ b/ClassificationOfSurfaces/Moise/LocallyFiniteGraphPL.lean
+@@ -15,7 +15,7 @@
+ boundaries in a common arrangement.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -976,4 +976,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/LocallyFinitePLApproximation.lean
++++ b/ClassificationOfSurfaces/Moise/LocallyFinitePLApproximation.lean
+@@ -13,7 +13,7 @@
+ strongly positive tolerance has a positive lower bound on every compact face.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -507,4 +507,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/LocallyFiniteSidePreservation.lean
++++ b/ClassificationOfSurfaces/Moise/LocallyFiniteSidePreservation.lean
+@@ -14,7 +14,7 @@
+ polygonal boundary only where the corresponding abstract edge meets the face.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -628,4 +628,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/LocallyFiniteTriangulation.lean
++++ b/ClassificationOfSurfaces/Moise/LocallyFiniteTriangulation.lean
+@@ -26,7 +26,7 @@
+ the canonical barycentric realization.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -1951,4 +1951,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/NoRetraction.lean
++++ b/ClassificationOfSurfaces/Moise/NoRetraction.lean
+@@ -20,7 +20,7 @@
+ standard boundary loop has lifts whose endpoints differ by `2π`.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -312,4 +312,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/OpenMidpointComplex.lean
++++ b/ClassificationOfSurfaces/Moise/OpenMidpointComplex.lean
+@@ -14,7 +14,7 @@
+ subdivisions are reconciled by coning.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -350,4 +350,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/PLApproximation.lean
++++ b/ClassificationOfSurfaces/Moise/PLApproximation.lean
+@@ -35,7 +35,7 @@
+ the combinatorial Schoenflies theorem.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -2317,4 +2317,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/PLMoves.lean
++++ b/ClassificationOfSurfaces/Moise/PLMoves.lean
+@@ -14,7 +14,7 @@
+ barycentric repositioning.  This file records the missing PL certificates used in Chapter 5.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -529,4 +529,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/PlaneComplex.lean
++++ b/ClassificationOfSurfaces/Moise/PlaneComplex.lean
+@@ -29,7 +29,7 @@
+ complex with a 2-face, in contrast to the vacuous `IsPLOnSimplexes` this replaces.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -1352,4 +1352,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/PlaneCycle.lean
++++ b/ClassificationOfSurfaces/Moise/PlaneCycle.lean
+@@ -13,7 +13,7 @@
+ law and the fact that a simple cycle has no repeated cyclic vertex.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -478,4 +478,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/PolygonalArc.lean
++++ b/ClassificationOfSurfaces/Moise/PolygonalArc.lean
+@@ -19,7 +19,7 @@
+ mesh.  A simple graph path in the resulting one-skeleton is then a loop-free polygonal arc.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -2038,4 +2038,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/PolygonalArcModel.lean
++++ b/ClassificationOfSurfaces/Moise/PolygonalArcModel.lean
+@@ -8,7 +8,7 @@
+ 
+ /-! # PL segment models for polygonal arcs -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -147,4 +147,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/PolygonalCrosscut.lean
++++ b/ClassificationOfSurfaces/Moise/PolygonalCrosscut.lean
+@@ -15,7 +15,7 @@
+ the free-triangle induction of Chapter 3.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -2852,4 +2852,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/PolygonalFamilyPolyhedron.lean
++++ b/ClassificationOfSurfaces/Moise/PolygonalFamilyPolyhedron.lean
+@@ -16,7 +16,7 @@
+ single triangle mesh has support equal to the union.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -643,4 +643,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/PolygonalJordan.lean
++++ b/ClassificationOfSurfaces/Moise/PolygonalJordan.lean
+@@ -25,7 +25,7 @@
+ A junk witness cannot satisfy these fields: they force the carrier to be a topological circle.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -4151,4 +4151,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/PolygonalPolyhedron.lean
++++ b/ClassificationOfSurfaces/Moise/PolygonalPolyhedron.lean
+@@ -14,7 +14,7 @@
+ bounded side of polygonal Jordan form the required finite complex.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -426,4 +426,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/PolygonalSchoenflies.lean
++++ b/ClassificationOfSurfaces/Moise/PolygonalSchoenflies.lean
+@@ -23,7 +23,7 @@
+ triangulation theorem in Moise and is not on this route's critical path.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -3020,4 +3020,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/PuncturedSurface.lean
++++ b/ClassificationOfSurfaces/Moise/PuncturedSurface.lean
+@@ -22,7 +22,7 @@
+ 
+ open Set Topology
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -325,4 +325,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/RelativeSynchronizedArrangement.lean
++++ b/ClassificationOfSurfaces/Moise/RelativeSynchronizedArrangement.lean
+@@ -14,7 +14,7 @@
+ generalization of `PolygonalFamily.synchronizedArrangement`.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -283,4 +283,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Moise/ThinKiteMove.lean
++++ b/ClassificationOfSurfaces/Moise/ThinKiteMove.lean
+@@ -14,7 +14,7 @@
+ two-triangle mesh, so the transport is supplied by the canonical realization homeomorphism.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace Moise
+@@ -1313,4 +1313,4 @@
+ end Moise
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/NormalForm.lean
++++ b/ClassificationOfSurfaces/NormalForm.lean
+@@ -15,7 +15,7 @@
+ chain is a faithful polygonal quotient.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -53,4 +53,4 @@
+ 
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/P2DegenerateDisk.lean
++++ b/ClassificationOfSurfaces/P2DegenerateDisk.lean
+@@ -24,7 +24,7 @@
+ the full teardrop.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace P2DegenerateDisk
+ 
+@@ -1906,4 +1906,4 @@
+ 
+ end P2DegenerateDisk
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/PolygonCellRadial.lean
++++ b/ClassificationOfSurfaces/PolygonCellRadial.lean
+@@ -19,7 +19,7 @@
+ action on marked arcs; `PolygonCell.radialHomeomorph` then supplies the disk homeomorphism.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ open Complex
+ 
+@@ -198,4 +198,4 @@
+ 
+ end PolygonCell
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClassificationOfSurfaces/PolygonalQuotient.lean
++++ b/ClassificationOfSurfaces/PolygonalQuotient.lean
+@@ -29,7 +29,7 @@
+ prevents a side-free disk from silently acquiring the wrong topology.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -392,4 +392,4 @@
+ 
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/RepresentativeCarrier.lean
++++ b/ClassificationOfSurfaces/RepresentativeCarrier.lean
+@@ -39,7 +39,7 @@
+ 
+ end Complex
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -201,4 +201,4 @@
+ 
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Representatives.lean
++++ b/ClassificationOfSurfaces/Representatives.lean
+@@ -16,7 +16,7 @@
+ 
+ open scoped Manifold
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -44,4 +44,4 @@
+ 
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/SignedPresentation.lean
++++ b/ClassificationOfSurfaces/SignedPresentation.lean
+@@ -19,7 +19,7 @@
+ boundary-word moves can be stated independently of a presentation's original edge names.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace SurfaceCellComplex
+@@ -232,4 +232,4 @@
+ end SurfaceCellComplex
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/SphereCarrierGeometry.lean
++++ b/ClassificationOfSurfaces/SphereCarrierGeometry.lean
+@@ -17,7 +17,7 @@
+ homeomorphism with the closed unit disk, keeping this fact tied to the actual polygon carrier.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -72,4 +72,4 @@
+ 
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/SphereHemisphere.lean
++++ b/ClassificationOfSurfaces/SphereHemisphere.lean
+@@ -18,7 +18,7 @@
+ `SphereQuotientHomeomorph` descends this map and proves that it is a homeomorphism.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -242,4 +242,4 @@
+ 
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/SphereQuotientHomeomorph.lean
++++ b/ClassificationOfSurfaces/SphereQuotientHomeomorph.lean
+@@ -14,7 +14,7 @@
+ of the target, a homeomorphism with `SphereRepresentative`.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -283,4 +283,4 @@
+ 
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/StrongVertexStar.lean
++++ b/ClassificationOfSurfaces/StrongVertexStar.lean
+@@ -17,7 +17,7 @@
+ open Set Topology
+ open scoped Manifold
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -360,4 +360,4 @@
+ 
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Surface.lean
++++ b/ClassificationOfSurfaces/Surface.lean
+@@ -13,7 +13,7 @@
+ 
+ open scoped Manifold
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -80,4 +80,4 @@
+ 
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Topology/InvarianceOfDomain.lean
++++ b/ClassificationOfSurfaces/Topology/InvarianceOfDomain.lean
+@@ -46,7 +46,7 @@
+ -/
+ 
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces.InvarianceOfDomain
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces.InvarianceOfDomain
+ 
+ open MeasureTheory Metric Set ContinuousLinearMap LinearMap Topology Polynomial
+ 
+@@ -810,4 +810,4 @@
+   rintro y ⟨w, rfl⟩
+   exact Set.mem_range_self (source w)
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces.InvarianceOfDomain
++end OMAImportedSF.Topology.ClassificationOfSurfaces.InvarianceOfDomain
+--- a/ClassificationOfSurfaces/TriangleCell.lean
++++ b/ClassificationOfSurfaces/TriangleCell.lean
+@@ -19,7 +19,7 @@
+ 
+ open Set Topology
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -670,4 +670,4 @@
+ 
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/Triangulation.lean
++++ b/ClassificationOfSurfaces/Triangulation.lean
+@@ -22,7 +22,7 @@
+ and uses the incidence certificate constructed by its bridge.
+ -/
+ 
+-namespace LeanEval
++namespace OMAImportedSF
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ 
+@@ -599,4 +599,4 @@
+ 
+ end ClassificationOfSurfaces
+ end Topology
+-end LeanEval
++end OMAImportedSF
+--- a/ClassificationOfSurfaces/WeightedCircle.lean
++++ b/ClassificationOfSurfaces/WeightedCircle.lean
+@@ -15,7 +15,7 @@
+ homeomorphism of circles.  It is the geometric core of Gallier--Xu P1 edge subdivision.
+ -/
+ 
+-namespace LeanEval.Topology.ClassificationOfSurfaces
++namespace OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace WeightedCircle
+ 
+@@ -681,4 +681,4 @@
+ 
+ end WeightedCircle
+ 
+-end LeanEval.Topology.ClassificationOfSurfaces
++end OMAImportedSF.Topology.ClassificationOfSurfaces
+--- a/ClosedSurfaceTheorem.lean
++++ b/ClosedSurfaceTheorem.lean
+@@ -6,6 +6,6 @@
+ theorem OMA.SurfaceExclusions.simplyConnectedSurface :
+     OMA.R_PoincareConjecture_poincare_conjecture_variants_dimension_two_R1.H4 :=
+   OMA.SurfaceExclusions.simplyConnectedSurface_of_classifier
+-    LeanEval.Topology.ClassificationOfSurfaces.classification_of_surfaces
++    OMAImportedSF.Topology.ClassificationOfSurfaces.classification_of_surfaces
+ 
+ #print axioms OMA.SurfaceExclusions.simplyConnectedSurface
+--- a/SurfaceExclusionsH2.lean
++++ b/SurfaceExclusionsH2.lean
+@@ -24,7 +24,7 @@
+ -/
+ noncomputable section
+ open Topology Set
+-open Complex LeanEval.Topology.ClassificationOfSurfaces
++open Complex OMAImportedSF.Topology.ClassificationOfSurfaces
+ 
+ namespace OMA.SurfacePolygons
+ 

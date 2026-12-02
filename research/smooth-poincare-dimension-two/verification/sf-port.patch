@@ -1,0 +1,1196 @@
+--- a/ClassificationOfSurfaces/Moise/ConeExtension.lean
++++ b/ClassificationOfSurfaces/Moise/ConeExtension.lean
+@@ -27,7 +27,7 @@
+ namespace Moise
+ 
+ open Filter
+-open scoped Pointwise Topology
++open scoped Pointwise _root_.Topology
+ 
+ /-- A nondegenerate plane triangle has infinitely many interior points. -/
+ theorem IsTriangle.infinite_interior {C : Set Plane} (hC : IsTriangle C) :
+@@ -452,7 +452,7 @@
+     simp only [Set.mem_iUnion] at hx ⊢
+     obtain ⟨s, hs, hxs⟩ := hx
+     exact ⟨s.map K.activeEmbedding, K.mem_activeSimplexes.mp hs,
+-      by simpa only [K.active_cellCarrier] using hxs⟩
++      (K.active_cellCarrier s).le hxs⟩
+   · intro x hx
+     rw [PlaneComplex.support] at hx ⊢
+     simp only [Set.mem_iUnion] at hx ⊢
+@@ -530,7 +530,7 @@
+   · rw [L.active_support, h.1]
+   · intro s hs
+     obtain ⟨t, ht, hst⟩ := h.2 (s.map L.activeEmbedding) (L.mem_activeSimplexes.mp hs)
+-    exact ⟨t, ht, by simpa only [L.active_cellCarrier] using hst⟩
++    exact ⟨t, ht, (L.active_cellCarrier s).le.trans hst⟩
+ 
+ /-- Vertices which occur in at least one abstract face.  Unlike `ActiveVertex`, this removes a
+ vertex whose geometric position happens to lie in the support without being part of any face. -/
+@@ -603,7 +603,7 @@
+     simp only [Set.mem_iUnion] at hx ⊢
+     obtain ⟨s, hs, hxs⟩ := hx
+     exact ⟨s.map K.usedEmbedding, K.mem_usedSimplexes.mp hs,
+-      by simpa only [K.used_cellCarrier] using hxs⟩
++      (K.used_cellCarrier s).le hxs⟩
+   · intro x hx
+     rw [PlaneComplex.support] at hx ⊢
+     simp only [Set.mem_iUnion] at hx ⊢
+@@ -681,7 +681,7 @@
+   · rw [L.used_support, h.1]
+   · intro s hs
+     obtain ⟨t, ht, hst⟩ := h.2 (s.map L.usedEmbedding) (L.mem_usedSimplexes.mp hs)
+-    exact ⟨t, ht, by simpa only [L.used_cellCarrier] using hst⟩
++    exact ⟨t, ht, (L.used_cellCarrier s).le.trans hst⟩
+ 
+ /-- Values prescribed on an affinely independent family extend to an affine map of the plane. -/
+ theorem exists_affineMap_eqOn_affineIndependent {ι : Type*} [Nonempty ι]
+@@ -732,7 +732,8 @@
+   refine ⟨g, fun i => ?_⟩
+   have hb : b (embed i) = p i := rfl
+   rw [← hb, hgBasis]
+-  simp [Q, embed, e]
++  simp only [Q, embed, dif_pos (Set.mem_range_self i)]
++  exact congrArg q (e.symm_apply_apply i)
+ 
+ /-- Map a one-dimensional complex by a function affine on every face and injective on its
+ support. -/
+@@ -993,7 +994,7 @@
+     simp only [PlaneComplex.baryEval, PlaneComplex.reposition, w, ite_smul,
+       one_smul, zero_smul]
+     exact @Fintype.sum_ite_eq' K.Vertex Plane _
+-      (K.reposition position' hinj haff hface).vertexFintype (Classical.decEq K.Vertex)
++      (K.reposition position' hinj haff hface).vertexFintype K.vertexDecidableEq
+       v position'
+   rw [← hsource, K.repositionMap_apply_realization position' hinj haff hface x,
+     htarget]
+@@ -1010,7 +1011,7 @@
+     IsAffineOn (K.repositionMap position' hinj haff hface) (K.cellCarrier s) := by
+   classical
+   have hsne := K.nonempty_of_mem s hs
+-  letI : Nonempty s := ⟨⟨hsne.choose, hsne.choose_spec⟩⟩
++  let : Nonempty s := ⟨⟨hsne.choose, hsne.choose_spec⟩⟩
+   let p : s → Plane := fun v => K.position v
+   let q : s → Plane := fun v => position' v
+   obtain ⟨g, hg⟩ := exists_affineMap_eqOn_affineIndependent p q (K.affineIndependent s hs)
+--- a/ClassificationOfSurfaces/FiniteCyclicWordReductionCore.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicWordReductionCore.lean
+@@ -4363,7 +4363,7 @@
+           P1.freshEdge n := by
+       simp [Cancellation.moveToLast,
+         P1.freshEdge]
+-    rw [Dyck.oneFace_boundary,
++    erw [Dyck.oneFace_boundary,
+       P1.expand_boundary, Dyck.oneFace_boundary]
+     rw [EdgeRelabeling.map_mapDart_ofEquiv]
+     simp only [sourceWord, targetWord,
+--- a/ClassificationOfSurfaces/Moise/GeometricTriangulation.lean
++++ b/ClassificationOfSurfaces/Moise/GeometricTriangulation.lean
+@@ -568,8 +568,8 @@
+     exact ⟨T.Vertex, T.vertexFintype, T.vertexDecidableEq, T.faces,
+       T.faces_card, ⟨T.homeo⟩⟩
+   · rintro ⟨V, hVfinite, hVdecidable, F, hF, ⟨h⟩⟩
+-    letI : Fintype V := hVfinite
+-    letI : DecidableEq V := hVdecidable
++    let : Fintype V := hVfinite
++    let : DecidableEq V := hVdecidable
+     exact ⟨{ Vertex := V, faces := F, faces_card := hF, homeo := h }⟩
+ 
+ namespace GeometricTriangulation
+@@ -607,7 +607,7 @@
+ theorem faces_isDualConnected_of_isVertexStarConnected [ConnectedSpace S]
+     (hstar : TriangleFamily.IsVertexStarConnected T.faces) :
+     TriangleFamily.IsDualConnected T.faces := by
+-  letI : ConnectedSpace T.realization :=
++  let : ConnectedSpace T.realization :=
+     T.homeo.connectedSpace_iff.mpr inferInstance
+   have hpre : IsPreconnected (GeometricRealization T.Vertex T.faces) := by
+     simpa only [Subtype.range_val] using
+--- a/ClassificationOfSurfaces/Moise/IntrinsicSubdivision.lean
++++ b/ClassificationOfSurfaces/Moise/IntrinsicSubdivision.lean
+@@ -83,7 +83,7 @@
+     (K.toTriangleMesh.position ∘ K.toTriangleMesh.orderedVertex T)
+     (K.toTriangleMesh.orderedVertex_affineIndependent T)
+   rw [K.sum_eq_sum_of_support (K.faceCoords_support T p)]
+-  rw [← Finset.sum_coe_sort]
++  erw [← Finset.sum_coe_sort]
+   calc
+     ∑ v : T.1, K.faceCoords T p v.1 =
+         ∑ v : T.1, b.coord (K.toTriangleMesh.triangleEquiv T v) p := by
+@@ -105,7 +105,7 @@
+     (K.toTriangleMesh.position ∘ K.toTriangleMesh.orderedVertex T)
+     (K.toTriangleMesh.orderedVertex_affineIndependent T)
+   rw [K.baryEval_eq_sum_of_support (K.faceCoords_support T p)]
+-  rw [← Finset.sum_coe_sort]
++  erw [← Finset.sum_coe_sort]
+   calc
+     ∑ v : T.1, K.faceCoords T p v.1 • K.position v.1 =
+         ∑ v : T.1, b.coord (K.toTriangleMesh.triangleEquiv T v) p •
+--- a/ClassificationOfSurfaces/FiniteCyclicCancellation.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicCancellation.lean
+@@ -653,6 +653,7 @@
+                     W.get kW := by
+                 simp [target, baseFaceEquiv,
+                   FiniteCyclicPresentation.boundary, kW]
++                rfl
+               rw [hsourceBoundary, htargetBoundary]
+               change
+                 (P2.retainWord (P2.retainWord (W.get kW))).IsRotated
+--- a/ClassificationOfSurfaces/FiniteCyclicReduction.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicReduction.lean
+@@ -766,8 +766,7 @@
+   rw [show
+     (mergeFaceEquiv left right hfg g).val =
+       (lastFace P f).val by
+-    simp [mergeFaceEquiv]
+-    rfl]
++    simp [mergeFaceEquiv]]
+   change P.faces.length - 1 =
+     (mergeMiddleWords P e f g hfg).length + 1
+   rw [mergeMiddleWords_length]
+--- a/ClassificationOfSurfaces/Moise/CommonSubdivision.lean
++++ b/ClassificationOfSurfaces/Moise/CommonSubdivision.lean
+@@ -224,7 +224,7 @@
+     (M.orderedVertex_affineIndependent T)
+   rw [M.toPlaneComplex.baryEval_eq_sum_of_support
+     (M.triangleCoords_support T p)]
+-  rw [← Finset.sum_coe_sort]
++  erw [← Finset.sum_coe_sort]
+   calc
+     ∑ v : T.1, M.triangleCoords T p v.1 • M.position v.1 =
+         ∑ v : T.1, b.coord (M.triangleEquiv T v) p •
+--- a/ClassificationOfSurfaces/Moise/IntrinsicComplex.lean
++++ b/ClassificationOfSurfaces/Moise/IntrinsicComplex.lean
+@@ -93,7 +93,7 @@
+   · exact Set.subset_univ _
+ 
+ /-- The intrinsic subcomplex obtained by retaining a selected family of maximal faces. -/
+-def restrictFaces (p : Finset K.Vertex → Prop) [DecidablePred p] : IntrinsicTwoComplex where
++@[reducible] def restrictFaces (p : Finset K.Vertex → Prop) [DecidablePred p] : IntrinsicTwoComplex where
+   Vertex := K.Vertex
+   faces := K.faces.filter p
+   faces_card := by
+--- a/ClassificationOfSurfaces/Moise/PolygonalJordan.lean
++++ b/ClassificationOfSurfaces/Moise/PolygonalJordan.lean
+@@ -106,7 +106,7 @@
+   consecutive_inter i := by
+     have hedgeNext : f '' J.edgeSegment (i + 1) =
+         segment ℝ (f (J.vertex (i + 1))) (f (J.vertex (i + 2))) := by
+-      convert hedge (i + 1) using 1; ring
++      simpa only [add_assoc, one_add_one_eq_two] using hedge (i + 1)
+     have hsub (k : ZMod J.n) : J.edgeSegment k ⊆ J.carrier := fun x hx =>
+       Set.mem_iUnion.mpr ⟨k, hx⟩
+     rw [← hedge i, ← hedgeNext, ← hinj.image_inter (hsub i) (hsub (i + 1))]
+@@ -139,7 +139,6 @@
+       f '' J.edgeSegment i = segment ℝ (f (J.vertex i)) (f (J.vertex (i + 1))))
+     (i : ZMod J.n) :
+     (J.mapEmbedding f hinj hedge).edgeSegment i = f '' J.edgeSegment i := by
+-  rw [edgeSegment, mapEmbedding_vertex, mapEmbedding_vertex]
+   exact (hedge i).symm
+ 
+ theorem mapEmbedding_carrier (f : Plane → Plane) (hinj : Set.InjOn f J.carrier)
+@@ -170,7 +169,7 @@
+   consecutive_inter i := by
+     have hedgeNext : h '' J.edgeSegment (i + 1) =
+         segment ℝ (h (J.vertex (i + 1))) (h (J.vertex (i + 2))) := by
+-      convert hedge (i + 1) using 1; ring
++      simpa only [add_assoc, one_add_one_eq_two] using hedge (i + 1)
+     rw [← hedge i, ← hedgeNext, ← Set.image_inter h.injective]
+     have hJ : J.edgeSegment i ∩ J.edgeSegment (i + 1) = {J.vertex (i + 1)} := by
+       simpa only [edgeSegment, add_assoc, one_add_one_eq_two] using J.consecutive_inter i
+@@ -199,7 +198,6 @@
+       h '' J.edgeSegment i = segment ℝ (h (J.vertex i)) (h (J.vertex (i + 1))))
+     (i : ZMod J.n) :
+     (J.mapHomeomorph h hedge).edgeSegment i = h '' J.edgeSegment i := by
+-  rw [edgeSegment, mapHomeomorph_vertex, mapHomeomorph_vertex]
+   exact (hedge i).symm
+ 
+ theorem mapHomeomorph_carrier (h : Plane ≃ₜ Plane)
+@@ -227,7 +225,7 @@
+     (r : ι → ℝ) (hr : ∀ i, 0 < r i) :
+     ∃ ε : ℝ, 0 < ε ∧ ∀ i, 3 * ε < r i := by
+   classical
+-  letI := Fintype.ofFinite ι
++  let := Fintype.ofFinite ι
+   set values : Finset ℝ := insert 1 (Finset.univ.image r) with hvalues
+   have hvalues_ne : values.Nonempty := ⟨1, Finset.mem_insert_self 1 _⟩
+   set rmin : ℝ := values.min' hvalues_ne with hrmin
+@@ -723,15 +721,15 @@
+   have hxout : x ∈ J.edgeSegment i := by
+     have := add_mem_segment_of_mem_segment_zero (p := J.vertex i) hqout
+     rw [hx, edgeSegment]
+-    convert this using 1; simp only [outgoingVector]; abel
++    simpa [outgoingVector] using this
+   have hxin : x ∈ J.edgeSegment (i - 1) := by
+     have := add_mem_segment_of_mem_segment_zero (p := J.vertex i) hqin
+     rw [edgeSegment, segment_symm]
+     rw [hx]
+-    convert this using 1; simp only [incomingRayVector, sub_add_cancel]; abel
++    simpa [incomingRayVector] using this
+   have hinter : J.edgeSegment (i - 1) ∩ J.edgeSegment i = {J.vertex i} := by
+-    convert J.consecutive_inter (i - 1) using 1 <;>
+-      simp only [edgeSegment, sub_add_cancel]; ring
++    have hidx : i - 1 + 2 = i + 1 := by ring
++    simpa only [edgeSegment, sub_add_cancel, hidx] using J.consecutive_inter (i - 1)
+   have hxvertex : x = J.vertex i := by
+     have hxinter : x ∈ J.edgeSegment (i - 1) ∩ J.edgeSegment i := ⟨hxin, hxout⟩
+     rw [hinter] at hxinter
+@@ -1135,7 +1133,7 @@
+       apply Set.mem_iUnion.mpr
+       refine ⟨i, ?_⟩
+       rw [edgeSegment]
+-      convert hseg using 1; simp only [outgoingVector]; abel
++      simpa [outgoingVector] using hseg
+     · exfalso
+       apply hxcarrier
+       have hlenPrev := hlen (i - 1)
+@@ -1151,7 +1149,7 @@
+       apply Set.mem_iUnion.mpr
+       refine ⟨i - 1, ?_⟩
+       rw [edgeSegment, segment_symm]
+-      convert hseg using 1; simp only [incomingRayVector, sub_add_cancel]; abel
++      simpa [incomingRayVector] using hseg
+   · intro x hx
+     rcases hx with hx | hx
+     · exact J.vertexForwardSector_subset_ball_diff_carrier hsep i hx
+@@ -1395,7 +1393,7 @@
+       rw [← edgeCoordinateInv, J.edgeCoordinateInv_edgeCoordinate] at hseg
+       exact Set.mem_iUnion.mpr ⟨i, by
+         rw [edgeSegment]
+-        convert hseg using 1; simp only [outgoingVector]; abel⟩
++        simpa [outgoingVector] using hseg⟩
+     · exact Or.inr ⟨htube.1, htube.2.1, htube.2.2.1, him⟩
+   · rintro x (hx | hx)
+     · refine ⟨J.edgePositiveSide_subset_edgeTube i hwidth hx, ?_⟩
+@@ -1643,9 +1641,7 @@
+   change J.vertex i + planeComplexEquiv.symm
+     ((s : ℂ) * (J.outgoingDirection i : ℂ)) ∈
+       segment ℝ (J.vertex i) (J.vertex (i + 1))
+-  convert hseg using 1
+-  simp only [outgoingVector]
+-  abel
++  simpa [outgoingVector] using hseg
+ 
+ theorem disjoint_edgeCore_otherEdges (i : ZMod J.n) {trim : ℝ} (htrim : 0 < trim)
+     (hlen : 4 * trim < J.edgeLength i) :
+@@ -2019,7 +2015,7 @@
+           (min_le_right d₃ d₄))))
+     have h : θ < d₄ := by unfold θ; linarith
+     simpa only [d₄] using h
+-  · simpa only [U, g, ρ, Set.mem_setOf_eq] using hθU
++  · simpa only [U, g, ρ, Set.mem_ofPred_eq] using hθU
+ 
+ /-- The two side rectangles at the initial endpoint of an edge overlap the corresponding
+ vertex sectors. -/
+--- a/ClassificationOfSurfaces/Moise/ThinKiteMove.lean
++++ b/ClassificationOfSurfaces/Moise/ThinKiteMove.lean
+@@ -884,7 +884,7 @@
+       (diamondFanMesh a ha0 ha1).toPlaneComplex.support := by
+     rw [← diamondFanLeftSpokePoint_val a ha0 ha1 c hc]
+     exact (diamondFanLeftSpokePoint a ha0 ha1 c hc).property
+-  rw [diamondFanAmbientHomeomorph, TriangleMesh.ambientRepositionHomeomorph,
++  erw [diamondFanAmbientHomeomorph, TriangleMesh.ambientRepositionHomeomorph,
+     extendHomeomorphByIdentity_apply_mem _ _ _ hmem]
+   change (diamondFanPatchHomeomorph a b ha0 ha1 hb0 hb1
+     ⟨AffineMap.lineMap (planePoint (-1) 0) (planePoint 0 a) c, hmem⟩ : Plane) =
+@@ -952,7 +952,7 @@
+       (diamondFanMesh a ha0 ha1).toPlaneComplex.support := by
+     rw [← diamondFanRightSpokePoint_val a ha0 ha1 c hc]
+     exact (diamondFanRightSpokePoint a ha0 ha1 c hc).property
+-  rw [diamondFanAmbientHomeomorph, TriangleMesh.ambientRepositionHomeomorph,
++  erw [diamondFanAmbientHomeomorph, TriangleMesh.ambientRepositionHomeomorph,
+     extendHomeomorphByIdentity_apply_mem _ _ _ hmem]
+   change (diamondFanPatchHomeomorph a b ha0 ha1 hb0 hb1
+     ⟨AffineMap.lineMap (planePoint 1 0) (planePoint 0 a) c, hmem⟩ : Plane) =
+--- a/ClassificationOfSurfaces/FiniteCyclicFaceMerge.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicFaceMerge.lean
+@@ -446,7 +446,6 @@
+       P2.retainWord U ++ [.pos (P1.freshEdge n)] := by
+   simp [source, selectedFace, targetCut, P2.selectedBoundary,
+     P2.selectedOrientedBoundary, P2.freshEdge, target]
+-  rfl
+ 
+ @[simp]
+ theorem source_boundary_right {n : ℕ}
+@@ -456,7 +455,6 @@
+       [.neg (P1.freshEdge n)] ++ P2.retainWord V := by
+   simp [source, rightFace, targetCut, P2.rightBoundary,
+     P2.rightOrientedBoundary, P2.freshEdge, target]
+-  rfl
+ 
+ @[simp]
+ theorem target_boundary_untouched {n : ℕ}
+--- a/ClassificationOfSurfaces/Moise/ElementaryMove.lean
++++ b/ClassificationOfSurfaces/Moise/ElementaryMove.lean
+@@ -950,7 +950,7 @@
+         rw [diamondFanMesh_support a ha0 ha1, diamondPatch_eq_inDiamond]
+         simp [InDiamond]
+         constructor <;> linarith⟩ : Plane) = planePoint 0 b
+-  rw [TriangleMesh.coe_repositionHomeomorph_apply]
++  erw [TriangleMesh.coe_repositionHomeomorph_apply]
+   have hinv :
+       ((diamondFanMesh a ha0 ha1).toPlaneComplex.realizationHomeomorph
+         (diamondFanMesh a ha0 ha1).toPlaneComplex_isPure2).symm
+@@ -959,7 +959,8 @@
+             simp [InDiamond]
+             constructor <;> linarith⟩ = x := by
+     rw [← hxold]
+-    simp
++    exact ((diamondFanMesh a ha0 ha1).toPlaneComplex.realizationHomeomorph
++      (diamondFanMesh a ha0 ha1).toPlaneComplex_isPure2).symm_apply_apply x
+   rw [hinv]
+   change (∑ v : Fin 5, Pi.single 4 1 v • diamondFanPosition b v) = planePoint 0 b
+   simp [Pi.single_apply]
+@@ -998,8 +999,7 @@
+     simpa only [weights, diamondFanMesh, TriangleMesh.toPlaneComplex] using x.property.1
+   have hxeval : (diamondFanMesh a ha0 ha1).toPlaneComplex.baryEval weights = p := by
+     have he : e x = z := e.apply_symm_apply z
+-    simpa only [e, z, weights, PlaneComplex.realizationHomeomorph_apply] using
+-      congrArg Subtype.val he
++    exact congrArg Subtype.val he
+   have hx4 : weights 4 = 0 := by
+     by_contra hne
+     have hpos : 0 < weights 4 := lt_of_le_of_ne (hxstd.1 4) (Ne.symm hne)
+@@ -1047,7 +1047,7 @@
+     (ha0 : -2 < a) (ha1 : a < 2) (hb0 : -2 < b) (hb1 : b < 2) :
+   diamondFanAmbientHomeomorph a b ha0 ha1 hb0 hb1 (planePoint 0 a) =
+       planePoint 0 b := by
+-  rw [diamondFanAmbientHomeomorph, TriangleMesh.ambientRepositionHomeomorph,
++  erw [diamondFanAmbientHomeomorph, TriangleMesh.ambientRepositionHomeomorph,
+     extendHomeomorphByIdentity_apply_mem _ _ _ (by
+       rw [diamondFanMesh_support a ha0 ha1, diamondPatch_eq_inDiamond]
+       simp [InDiamond]
+--- a/ClassificationOfSurfaces/Moise/IntrinsicFineSubdivision.lean
++++ b/ClassificationOfSurfaces/Moise/IntrinsicFineSubdivision.lean
+@@ -313,7 +313,7 @@
+   intro s hs x hx y hy
+   change dist (R.homeo (R.refined.midpointHomeomorph x))
+     (R.homeo (R.refined.midpointHomeomorph y)) ≤ d / 2
+-  rw [R.refined.midpointHomeomorph_apply, R.refined.midpointHomeomorph_apply]
++  erw [R.refined.midpointHomeomorph_apply, R.refined.midpointHomeomorph_apply]
+   obtain ⟨t, hst⟩ := R.refined.exists_parentFace_of_mem_midpointFaces hs
+   obtain ⟨a, ha⟩ := R.affineOnFace t.1 t.2
+   have hxParent : R.refined.midpointEval x ∈ R.refined.faceCarrier t.1 :=
+--- a/ClassificationOfSurfaces/Moise/PlaneComplex.lean
++++ b/ClassificationOfSurfaces/Moise/PlaneComplex.lean
+@@ -693,15 +693,9 @@
+ 
+ theorem mapAffineEquiv_support (e : Plane ≃ᵃ[ℝ] Plane) :
+     (K.mapAffineEquiv e).support = e '' K.support := by
+-  rw [PlaneComplex.support, PlaneComplex.support]
+-  simp only [mapAffineEquiv_simplexes, mapAffineEquiv_cellCarrier]
+-  ext x
+-  simp only [Set.mem_iUnion, Set.mem_image]
+-  constructor
+-  · rintro ⟨s, hs, y, hy, rfl⟩
+-    exact ⟨y, ⟨s, hs, hy⟩, rfl⟩
+-  · rintro ⟨y, ⟨s, hs, hy⟩, rfl⟩
+-    exact ⟨s, hs, y, hy, rfl⟩
++  change (⋃ s ∈ K.simplexes, (K.mapAffineEquiv e).cellCarrier s) =
++    e '' ⋃ s ∈ K.simplexes, K.cellCarrier s
++  simp only [K.mapAffineEquiv_cellCarrier e, Set.image_iUnion]
+ 
+ /-- The two-dimensional faces. -/
+ def cells : Finset (Finset K.Vertex) :=
+@@ -1047,8 +1041,8 @@
+     change s ∈ K'.simplexes at hs
+     obtain ⟨t, ht, hst⟩ := h.2 s hs
+     refine ⟨t, ht, ?_⟩
+-    rw [K'.mapAffineEquiv_cellCarrier, K.mapAffineEquiv_cellCarrier]
+-    exact Set.image_mono hst
++    exact (K'.mapAffineEquiv_cellCarrier e s).trans_le
++      ((Set.image_mono hst).trans_eq (K.mapAffineEquiv_cellCarrier e t).symm)
+ 
+ theorem subordinateTo_subdivides (L K : PlaneComplex)
+     (hsupport : (L.subordinateTo K).support = K.support) :
+@@ -1174,8 +1168,9 @@
+   obtain ⟨g, hfg⟩ := haffine s hs
+   refine ⟨target.toAffineMap.comp (g.comp source.symm.toAffineMap), ?_⟩
+   intro x hx
+-  rw [K'.mapAffineEquiv_cellCarrier] at hx
+-  obtain ⟨y, hy, rfl⟩ := hx
++  have hx' : x ∈ source '' K'.cellCarrier s :=
++    (K'.mapAffineEquiv_cellCarrier source s).le hx
++  obtain ⟨y, hy, rfl⟩ := hx'
+   change target (f (source.symm (source y))) =
+     target (g (source.symm (source y)))
+   rw [source.symm_apply_apply]
+--- a/ClassificationOfSurfaces/Moise/PolygonalFamilyPolyhedron.lean
++++ b/ClassificationOfSurfaces/Moise/PolygonalFamilyPolyhedron.lean
+@@ -623,7 +623,7 @@
+   apply le_trans (Finset.card_le_card ?_)
+     ((synchronizedArrangement J N).card_incidentTriangles_le_two he)
+   intro t ht
+-  rw [Finset.mem_filter] at ht
++  have ht := Finset.mem_filter.mp ht
+   apply (synchronizedArrangement J N).mem_incidentTriangles_iff.mpr
+   refine ⟨?_, ht.2⟩
+   rcases Finset.mem_union.mp ht.1 with htOld | htTarget
+--- a/ClassificationOfSurfaces/Moise/RelativeSynchronizedArrangement.lean
++++ b/ClassificationOfSurfaces/Moise/RelativeSynchronizedArrangement.lean
+@@ -269,7 +269,7 @@
+   apply le_trans (Finset.card_le_card ?_)
+     ((relativeSynchronizedArrangement J N lines).card_incidentTriangles_le_two he)
+   intro t ht
+-  rw [Finset.mem_filter] at ht
++  have ht := Finset.mem_filter.mp ht
+   apply (relativeSynchronizedArrangement J N lines).mem_incidentTriangles_iff.mpr
+   refine ⟨?_, ht.2⟩
+   rcases Finset.mem_union.mp ht.1 with htOld | htTarget
+--- a/ClassificationOfSurfaces/Moise/AdaptiveFanComplex.lean
++++ b/ClassificationOfSurfaces/Moise/AdaptiveFanComplex.lean
+@@ -3026,6 +3026,7 @@
+       U hU t i j a b hxy
+   · exact K.adaptiveFanExtendedCoordinates_eq_of_faceMap_eq_of_tile_ne U hU hfg hxy
+ 
++set_option maxHeartbeats 1400000 in
+ /-- In one adaptive tile, equal global coordinates have equal pulled-back barycentric sums and
+ hence equal images. -/
+ theorem adaptiveFanFaceMap_eq_of_extendedCoordinates_eq_of_same_tile
+--- a/ClassificationOfSurfaces/Moise/AmbientHomeomorph.lean
++++ b/ClassificationOfSurfaces/Moise/AmbientHomeomorph.lean
+@@ -61,8 +61,12 @@
+         htriangle_inter).toPlaneComplex.realizationHomeomorph
+           (M.reposition position' hposition_injective haffineIndependent
+             htriangle_inter).toPlaneComplex_isPure2 x := by
+-  simp [repositionHomeomorph]
+-  rfl
++  exact congrArg
++    ((M.reposition position' hposition_injective haffineIndependent
++      htriangle_inter).toPlaneComplex.realizationHomeomorph
++        (M.reposition position' hposition_injective haffineIndependent
++          htriangle_inter).toPlaneComplex_isPure2)
++    ((M.toPlaneComplex.realizationHomeomorph M.toPlaneComplex_isPure2).symm_apply_apply x)
+ 
+ theorem coe_repositionHomeomorph_apply_realization (position' : M.Vertex → Plane)
+     (hposition_injective : Function.Injective position')
+@@ -152,19 +156,19 @@
+     have := congrArg Subtype.val (e.symm_apply_eq.mpr he.symm)
+     exact this
+   have hfContinuousOn : ContinuousOn f P := by
+-    rw [continuousOn_iff_continuous_restrict]
++    rw [continuousOn_iff_continuous_domRestrict]
+     have hcont : Continuous fun x : P => (e x).1 :=
+       continuous_subtype_val.comp e.continuous
+     convert hcont using 1
+     funext x
+-    simp [Set.restrict, f, x.property]
++    simp [f, x.property]
+   have hgContinuousOn : ContinuousOn g P := by
+-    rw [continuousOn_iff_continuous_restrict]
++    rw [continuousOn_iff_continuous_domRestrict]
+     have hcont : Continuous fun x : P => (e.symm x).1 :=
+       continuous_subtype_val.comp e.symm.continuous
+     convert hcont using 1
+     funext x
+-    simp [Set.restrict, g, x.property]
++    simp [g, x.property]
+   have hfContinuous : Continuous f := by
+     have hpaste : Set.piecewise P f id = f := by
+       funext x
+--- a/ClassificationOfSurfaces/Moise/IntrinsicMidpointSubdivision.lean
++++ b/ClassificationOfSurfaces/Moise/IntrinsicMidpointSubdivision.lean
+@@ -109,7 +109,7 @@
+     exact K.midpointCentralFace_card t
+ 
+ /-- The finite abstract complex underlying midpoint subdivision. -/
+-noncomputable def midpointComplex : IntrinsicTwoComplex where
++@[reducible] noncomputable def midpointComplex : IntrinsicTwoComplex where
+   Vertex := K.MidpointVertex
+   faces := K.midpointFaces
+   faces_card := by
+--- a/ClassificationOfSurfaces/Moise/LineSubdivision.lean
++++ b/ClassificationOfSurfaces/Moise/LineSubdivision.lean
+@@ -1413,7 +1413,7 @@
+               strictModelPosition_eq_affineReference f _
+                 (M.orderedVertex_affineIndependent t) h0 h1 h2 i
+             _ = (R.mapAffineEquiv e).position i := rfl) by rfl]
+-  rw [TriangleMesh.reindex_support, TriangleMesh.mapAffineEquiv_support,
++  erw [TriangleMesh.reindex_support, TriangleMesh.mapAffineEquiv_support,
+     referenceSplitMesh_support]
+   change e '' convexHull ℝ (Set.range standardTrianglePosition) =
+     convexHull ℝ (M.position '' (t.1 : Set M.Vertex))
+@@ -1445,7 +1445,7 @@
+       (M.strictLocalMesh (-f) t (by simpa) (by simpa) (by simpa)).reindex
+         ((↑) : M.RefinedVertex f → Plane) Subtype.val_injective
+         (M.refinedVertexNegEquiv f).toEmbedding (fun _ => rfl) by rfl]
+-  rw [TriangleMesh.reindex_support]
++  erw [TriangleMesh.reindex_support]
+   exact M.strictLocalMesh_support (-f) t (by simpa) (by simpa) (by simpa)
+ 
+ /-! The same strict model for an arbitrary ordering of three vertices. -/
+@@ -1534,7 +1534,7 @@
+             _ = e (referenceSplitPosition a b i) :=
+               strictModelPosition_eq_affineReference f _ hv h0 h1 h2 i
+             _ = (R.mapAffineEquiv e).position i := rfl) by rfl]
+-  rw [TriangleMesh.reindex_support, TriangleMesh.mapAffineEquiv_support,
++  erw [TriangleMesh.reindex_support, TriangleMesh.mapAffineEquiv_support,
+     referenceSplitMesh_support]
+   change e '' convexHull ℝ (Set.range standardTrianglePosition) =
+     convexHull ℝ (Set.range (M.position ∘ v))
+@@ -1560,7 +1560,7 @@
+       (M.strictMeshFor (-f) v hv (by simpa) (by simpa) (by simpa)).reindex
+         ((↑) : M.RefinedVertex f → Plane) Subtype.val_injective
+         (M.refinedVertexNegEquiv f).toEmbedding (fun _ => rfl) by rfl]
+-  rw [TriangleMesh.reindex_support]
++  erw [TriangleMesh.reindex_support]
+   exact M.strictMeshFor_support (-f) v hv (by simpa) (by simpa) (by simpa)
+ 
+ /-! The two-triangle model when vertex `2` lies on the cutting line. -/
+@@ -1670,7 +1670,7 @@
+             _ = e (referenceEdgeSplitPosition c i) :=
+               edgeModelPosition_eq_affineReference f _ hv h0 h1 i
+             _ = (R.mapAffineEquiv e).position i := rfl) by rfl]
+-  rw [TriangleMesh.reindex_support, TriangleMesh.mapAffineEquiv_support,
++  erw [TriangleMesh.reindex_support, TriangleMesh.mapAffineEquiv_support,
+     referenceEdgeSplitMesh_support]
+   change e '' convexHull ℝ (Set.range standardTrianglePosition) =
+     convexHull ℝ (Set.range (M.position ∘ v))
+@@ -1694,7 +1694,7 @@
+       (M.edgeMeshFor (-f) v hv (by simpa) (by simpa)).reindex
+         ((↑) : M.RefinedVertex f → Plane) Subtype.val_injective
+         (M.refinedVertexNegEquiv f).toEmbedding (fun _ => rfl) by rfl]
+-  rw [TriangleMesh.reindex_support]
++  erw [TriangleMesh.reindex_support]
+   exact M.edgeMeshFor_support (-f) v hv (by simpa) (by simpa)
+ 
+ /-! ## Choosing the local model from the signs -/
+@@ -1777,7 +1777,7 @@
+       (TriangleMesh.single (M.position ∘ v) hv).reindex
+         ((↑) : M.RefinedVertex f → Plane) Subtype.val_injective
+           (M.oldVerticesEmbedding f v hv) (fun _ => rfl) by rfl]
+-  rw [TriangleMesh.reindex_support, TriangleMesh.single_support]
++  erw [TriangleMesh.reindex_support, TriangleMesh.single_support]
+ 
+ /-- The canonical local refinement mesh for one old triangle. -/
+ noncomputable def localRefinementMesh (t : M.Triangle) : TriangleMesh := by
+@@ -2040,6 +2040,7 @@
+   simp [strictMeshFor, strictPatternTriangles, referenceSplitMesh,
+     referenceSplitTriangles, TriangleMesh.reindex, TriangleMesh.mapAffineEquiv,
+     strictVerticesEmbedding]
++  rfl
+ 
+ theorem edgeMeshFor_triangles (v : Fin 3 → M.Vertex)
+     (hv : AffineIndependent ℝ (M.position ∘ v))
+@@ -2049,6 +2050,7 @@
+   simp [edgeMeshFor, edgePatternTriangles, referenceEdgeSplitMesh,
+     referenceEdgeSplitTriangles, TriangleMesh.reindex, TriangleMesh.mapAffineEquiv,
+     edgeVerticesEmbedding]
++  rfl
+ 
+ theorem strictNegativeMeshFor_monochromatic (v : Fin 3 → M.Vertex)
+     (hv : AffineIndependent ℝ (M.position ∘ v))
+@@ -2527,31 +2529,54 @@
+     {s : Finset (M.RefinedVertex f)} (hs : s ∈ M.localMeshTriangles f t) : s.card = 3 := by
+   classical
+   unfold localMeshTriangles at hs
+-  split_ifs at hs with hp hn hep hen
+-  · exact (M.strictMeshFor f _ _ _ _ _).card_triangle s hs
+-  · exact (M.strictNegativeMeshFor f _ _ _ _ _).card_triangle s hs
+-  · exact (M.edgeMeshFor f _ _ _ _).card_triangle s hs
+-  · exact (M.edgeNegativeMeshFor f _ _ _ _).card_triangle s hs
+-  · exact (M.unchangedMeshFor f _ _).card_triangle s hs
++  by_cases hp : Nonempty (M.PositiveStrictOrdering f t)
++  · erw [dif_pos hp] at hs
++    exact (M.strictMeshFor f _ _ _ _ _).card_triangle s hs
++  erw [dif_neg hp] at hs
++  by_cases hn : Nonempty (M.NegativeStrictOrdering f t)
++  · erw [dif_pos hn] at hs
++    exact (M.strictNegativeMeshFor f _ _ _ _ _).card_triangle s hs
++  erw [dif_neg hn] at hs
++  by_cases hep : Nonempty (M.PositiveEdgeOrdering f t)
++  · erw [dif_pos hep] at hs
++    exact (M.edgeMeshFor f _ _ _ _).card_triangle s hs
++  erw [dif_neg hep] at hs
++  by_cases hen : Nonempty (M.NegativeEdgeOrdering f t)
++  · erw [dif_pos hen] at hs
++    exact (M.edgeNegativeMeshFor f _ _ _ _).card_triangle s hs
++  erw [dif_neg hen] at hs
++  exact (M.unchangedMeshFor f _ _).card_triangle s hs
+ 
+ theorem affineIndependent_of_mem_localMeshTriangles (t : M.Triangle)
+     {s : Finset (M.RefinedVertex f)} (hs : s ∈ M.localMeshTriangles f t) :
+     AffineIndependent ℝ fun v : s => (v.1 : Plane) := by
+   classical
+   unfold localMeshTriangles at hs
+-  split_ifs at hs with hp hn hep hen
+-  · exact (M.strictMeshFor f _ _ _ _ _).affineIndependent_triangle s hs
+-  · exact (M.strictNegativeMeshFor f _ _ _ _ _).affineIndependent_triangle s hs
+-  · exact (M.edgeMeshFor f _ _ _ _).affineIndependent_triangle s hs
+-  · exact (M.edgeNegativeMeshFor f _ _ _ _).affineIndependent_triangle s hs
+-  · exact (M.unchangedMeshFor f _ _).affineIndependent_triangle s hs
++  by_cases hp : Nonempty (M.PositiveStrictOrdering f t)
++  · erw [dif_pos hp] at hs
++    exact (M.strictMeshFor f _ _ _ _ _).affineIndependent_triangle s hs
++  erw [dif_neg hp] at hs
++  by_cases hn : Nonempty (M.NegativeStrictOrdering f t)
++  · erw [dif_pos hn] at hs
++    exact (M.strictNegativeMeshFor f _ _ _ _ _).affineIndependent_triangle s hs
++  erw [dif_neg hn] at hs
++  by_cases hep : Nonempty (M.PositiveEdgeOrdering f t)
++  · erw [dif_pos hep] at hs
++    exact (M.edgeMeshFor f _ _ _ _).affineIndependent_triangle s hs
++  erw [dif_neg hep] at hs
++  by_cases hen : Nonempty (M.NegativeEdgeOrdering f t)
++  · erw [dif_pos hen] at hs
++    exact (M.edgeNegativeMeshFor f _ _ _ _).affineIndependent_triangle s hs
++  erw [dif_neg hen] at hs
++  exact (M.unchangedMeshFor f _ _).affineIndependent_triangle s hs
+ 
+ theorem localMeshTriangles_monochromatic (t : M.Triangle) :
+     M.RefinedTrianglesMonochromatic f (M.localMeshTriangles f t) := by
+   classical
+   unfold localMeshTriangles
+-  split_ifs with hp hn hep hen
+-  · let o := Classical.choice hp
++  by_cases hp : Nonempty (M.PositiveStrictOrdering f t)
++  · erw [dif_pos hp]
++    let o := Classical.choice hp
+     rw [M.strictMeshFor_triangles]
+     apply M.strictPattern_monochromatic_positive
+     · simpa [o, strictVertices, Function.comp_apply] using o.positive.le
+@@ -2561,10 +2586,16 @@
+       simp
+     · rw [M.strictVertices_f]
+       simp
+-  · let o := Classical.choice hn
++  erw [dif_neg hp]
++  by_cases hn : Nonempty (M.NegativeStrictOrdering f t)
++  · erw [dif_pos hn]
++    let o := Classical.choice hn
+     exact M.strictNegativeMeshFor_monochromatic f _ _
+       o.negative o.positive_one o.positive_two
+-  · let o := Classical.choice hep
++  erw [dif_neg hn]
++  by_cases hep : Nonempty (M.PositiveEdgeOrdering f t)
++  · erw [dif_pos hep]
++    let o := Classical.choice hep
+     rw [M.edgeMeshFor_triangles]
+     apply M.edgePattern_monochromatic_positive
+     · simpa [o, edgeVertices, Function.comp_apply] using o.positive.le
+@@ -2573,30 +2604,34 @@
+       rfl
+     · rw [M.edgeVertices_f f _ o.positive o.negative o.zero]
+       rfl
+-  · let o := Classical.choice hen
++  erw [dif_neg hep]
++  by_cases hen : Nonempty (M.NegativeEdgeOrdering f t)
++  · erw [dif_pos hen]
++    let o := Classical.choice hen
+     exact M.edgeNegativeMeshFor_monochromatic f _ _ o.negative o.positive o.zero
+-  · have hpair := pairwise_nonnegative_of_no_orderings M f t hp hn hep hen
+-    have hsign := same_closed_side_of_pairwise_products hpair.1 hpair.2.1 hpair.2.2
+-    intro s hs
+-    unfold unchangedMeshFor at hs
+-    obtain ⟨r, hr, rfl⟩ := Finset.mem_image.mp hs
+-    have hr : r = Finset.univ := Finset.mem_singleton.mp hr
+-    subst r
+-    rcases hsign with h | h
+-    · left
+-      intro x hx
+-      obtain ⟨i, -, rfl⟩ := Finset.mem_map.mp hx
+-      fin_cases i
+-      · change 0 ≤ f (M.position (M.orderedVertex t 0)); exact h.1
+-      · change 0 ≤ f (M.position (M.orderedVertex t 1)); exact h.2.1
+-      · change 0 ≤ f (M.position (M.orderedVertex t 2)); exact h.2.2
+-    · right
+-      intro x hx
+-      obtain ⟨i, -, rfl⟩ := Finset.mem_map.mp hx
+-      fin_cases i
+-      · change f (M.position (M.orderedVertex t 0)) ≤ 0; exact h.1
+-      · change f (M.position (M.orderedVertex t 1)) ≤ 0; exact h.2.1
+-      · change f (M.position (M.orderedVertex t 2)) ≤ 0; exact h.2.2
++  erw [dif_neg hen]
++  have hpair := pairwise_nonnegative_of_no_orderings M f t hp hn hep hen
++  have hsign := same_closed_side_of_pairwise_products hpair.1 hpair.2.1 hpair.2.2
++  intro s hs
++  unfold unchangedMeshFor at hs
++  obtain ⟨r, hr, rfl⟩ := Finset.mem_image.mp hs
++  have hr : r = Finset.univ := Finset.mem_singleton.mp hr
++  subst r
++  rcases hsign with h | h
++  · left
++    intro x hx
++    obtain ⟨i, -, rfl⟩ := Finset.mem_map.mp hx
++    fin_cases i
++    · change 0 ≤ f (M.position (M.orderedVertex t 0)); exact h.1
++    · change 0 ≤ f (M.position (M.orderedVertex t 1)); exact h.2.1
++    · change 0 ≤ f (M.position (M.orderedVertex t 2)); exact h.2.2
++  · right
++    intro x hx
++    obtain ⟨i, -, rfl⟩ := Finset.mem_map.mp hx
++    fin_cases i
++    · change f (M.position (M.orderedVertex t 0)) ≤ 0; exact h.1
++    · change f (M.position (M.orderedVertex t 1)) ≤ 0; exact h.2.1
++    · change f (M.position (M.orderedVertex t 2)) ≤ 0; exact h.2.2
+ 
+ /-- A vertex used by a local line refinement is either an old vertex of its parent triangle or
+ lies on the cutting line. -/
+@@ -2606,8 +2641,9 @@
+     (∃ v ∈ t.1, (x : Plane) = M.position v) ∨ f (x : Plane) = 0 := by
+   classical
+   unfold localMeshTriangles at hs
+-  split_ifs at hs with hp hn hep hen
+-  · let o := Classical.choice hp
++  by_cases hp : Nonempty (M.PositiveStrictOrdering f t)
++  · erw [dif_pos hp] at hs
++    let o := Classical.choice hp
+     rw [M.strictMeshFor_triangles] at hs
+     obtain ⟨i, rfl⟩ := exists_index_of_mem_strictPattern _ hs hx
+     fin_cases i
+@@ -2620,7 +2656,10 @@
+     · right
+       rw [M.strictVertices_f]
+       rfl
+-  · let o := Classical.choice hn
++  erw [dif_neg hp] at hs
++  by_cases hn : Nonempty (M.NegativeStrictOrdering f t)
++  · erw [dif_pos hn] at hs
++    let o := Classical.choice hn
+     unfold strictNegativeMeshFor at hs
+     obtain ⟨r, hr, rfl⟩ := Finset.mem_image.mp hs
+     obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp hx
+@@ -2646,7 +2685,10 @@
+         (by simpa using o.negative) (by simpa using o.positive_one)
+         (by simpa using o.positive_two) 4
+       simpa using h
+-  · let o := Classical.choice hep
++  erw [dif_neg hn] at hs
++  by_cases hep : Nonempty (M.PositiveEdgeOrdering f t)
++  · erw [dif_pos hep] at hs
++    let o := Classical.choice hep
+     rw [M.edgeMeshFor_triangles] at hs
+     obtain ⟨i, rfl⟩ := exists_index_of_mem_edgePattern _ hs hx
+     fin_cases i
+@@ -2656,7 +2698,10 @@
+     · right
+       rw [M.edgeVertices_f f _ o.positive o.negative o.zero]
+       rfl
+-  · let o := Classical.choice hen
++  erw [dif_neg hep] at hs
++  by_cases hen : Nonempty (M.NegativeEdgeOrdering f t)
++  · erw [dif_pos hen] at hs
++    let o := Classical.choice hen
+     unfold edgeNegativeMeshFor at hs
+     obtain ⟨r, hr, rfl⟩ := Finset.mem_image.mp hs
+     obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp hx
+@@ -2672,13 +2717,14 @@
+       have h := M.edgeVertices_f (-f) (M.orderedVertex t ∘ o.perm)
+         (by simpa using o.negative) (by simpa using o.positive) (by simpa using o.zero) 3
+       simpa using h
+-  · unfold unchangedMeshFor at hs
+-    obtain ⟨r, hr, rfl⟩ := Finset.mem_image.mp hs
+-    have hr : r = Finset.univ := Finset.mem_singleton.mp hr
+-    subst r
+-    obtain ⟨i, -, rfl⟩ := Finset.mem_map.mp hx
+-    left
+-    exact ⟨_, M.orderedVertex_mem t i, rfl⟩
++  erw [dif_neg hen] at hs
++  unfold unchangedMeshFor at hs
++  obtain ⟨r, hr, rfl⟩ := Finset.mem_image.mp hs
++  have hr : r = Finset.univ := Finset.mem_singleton.mp hr
++  subst r
++  obtain ⟨i, -, rfl⟩ := Finset.mem_map.mp hx
++  left
++  exact ⟨_, M.orderedVertex_mem t i, rfl⟩
+ 
+ theorem localMeshTriangles_support (t : M.Triangle) :
+     (⋃ s ∈ M.localMeshTriangles f t,
+@@ -2686,8 +2732,9 @@
+       convexHull ℝ (M.position '' (t.1 : Set M.Vertex)) := by
+   classical
+   unfold localMeshTriangles
+-  split_ifs with hp hn hep hen
+-  · let o := Classical.choice hp
++  by_cases hp : Nonempty (M.PositiveStrictOrdering f t)
++  · erw [dif_pos hp]
++    let o := Classical.choice hp
+     dsimp only [Function.comp_apply]
+     have h := M.strictMeshFor_support f (M.orderedVertex t ∘ o.perm)
+       (M.orderedVertex_perm_affineIndependent t o.perm)
+@@ -2696,7 +2743,10 @@
+       o.positive o.negative_one o.negative_two).toPlaneComplex_support] at h
+     rw [M.range_orderedVertex_perm t o.perm] at h
+     exact h
+-  · let o := Classical.choice hn
++  erw [dif_neg hp]
++  by_cases hn : Nonempty (M.NegativeStrictOrdering f t)
++  · erw [dif_pos hn]
++    let o := Classical.choice hn
+     dsimp only [Function.comp_apply]
+     have h := M.strictNegativeMeshFor_support f (M.orderedVertex t ∘ o.perm)
+       (M.orderedVertex_perm_affineIndependent t o.perm)
+@@ -2705,7 +2755,10 @@
+       o.negative o.positive_one o.positive_two).toPlaneComplex_support] at h
+     rw [M.range_orderedVertex_perm t o.perm] at h
+     exact h
+-  · let o := Classical.choice hep
++  erw [dif_neg hn]
++  by_cases hep : Nonempty (M.PositiveEdgeOrdering f t)
++  · erw [dif_pos hep]
++    let o := Classical.choice hep
+     dsimp only [Function.comp_apply]
+     have h := M.edgeMeshFor_support f (M.orderedVertex t ∘ o.perm)
+       (M.orderedVertex_perm_affineIndependent t o.perm) o.positive o.negative
+@@ -2713,7 +2766,10 @@
+       o.positive o.negative).toPlaneComplex_support] at h
+     rw [M.range_orderedVertex_perm t o.perm] at h
+     exact h
+-  · let o := Classical.choice hen
++  erw [dif_neg hep]
++  by_cases hen : Nonempty (M.NegativeEdgeOrdering f t)
++  · erw [dif_pos hen]
++    let o := Classical.choice hen
+     dsimp only [Function.comp_apply]
+     have h := M.edgeNegativeMeshFor_support f (M.orderedVertex t ∘ o.perm)
+       (M.orderedVertex_perm_affineIndependent t o.perm) o.negative o.positive
+@@ -2721,13 +2777,14 @@
+       o.negative o.positive).toPlaneComplex_support] at h
+     rw [M.range_orderedVertex_perm t o.perm] at h
+     exact h
+-  · simp only [unchangedMeshFor, TriangleMesh.reindex, TriangleMesh.single,
+-      oldVerticesEmbedding]
+-    have h := M.unchangedMeshFor_support f (M.orderedVertex t)
+-      (M.orderedVertex_affineIndependent t)
+-    rw [(M.unchangedMeshFor f (M.orderedVertex t) _).toPlaneComplex_support] at h
+-    rw [Set.range_comp, M.range_orderedVertex t] at h
+-    exact h
++  erw [dif_neg hen]
++  simp only [unchangedMeshFor, TriangleMesh.reindex, TriangleMesh.single,
++    oldVerticesEmbedding]
++  have h := M.unchangedMeshFor_support f (M.orderedVertex t)
++    (M.orderedVertex_affineIndependent t)
++  rw [(M.unchangedMeshFor f (M.orderedVertex t) _).toPlaneComplex_support] at h
++  rw [Set.range_comp, M.range_orderedVertex t] at h
++  exact h
+ 
+ theorem localMeshTriangles_inter (t : M.Triangle)
+     {s u : Finset (M.RefinedVertex f)} (hs : s ∈ M.localMeshTriangles f t)
+@@ -2738,12 +2795,23 @@
+         ((s ∩ u : Finset (M.RefinedVertex f)) : Set (M.RefinedVertex f))) := by
+   classical
+   unfold localMeshTriangles at hs hu
+-  split_ifs at hs hu with hp hn hep hen
+-  · exact (M.strictMeshFor f _ _ _ _ _).triangle_inter s hs u hu
+-  · exact (M.strictNegativeMeshFor f _ _ _ _ _).triangle_inter s hs u hu
+-  · exact (M.edgeMeshFor f _ _ _ _).triangle_inter s hs u hu
+-  · exact (M.edgeNegativeMeshFor f _ _ _ _).triangle_inter s hs u hu
+-  · exact (M.unchangedMeshFor f _ _).triangle_inter s hs u hu
++  by_cases hp : Nonempty (M.PositiveStrictOrdering f t)
++  · erw [dif_pos hp] at hs hu
++    exact (M.strictMeshFor f _ _ _ _ _).triangle_inter s hs u hu
++  erw [dif_neg hp] at hs hu
++  by_cases hn : Nonempty (M.NegativeStrictOrdering f t)
++  · erw [dif_pos hn] at hs hu
++    exact (M.strictNegativeMeshFor f _ _ _ _ _).triangle_inter s hs u hu
++  erw [dif_neg hn] at hs hu
++  by_cases hep : Nonempty (M.PositiveEdgeOrdering f t)
++  · erw [dif_pos hep] at hs hu
++    exact (M.edgeMeshFor f _ _ _ _).triangle_inter s hs u hu
++  erw [dif_neg hep] at hs hu
++  by_cases hen : Nonempty (M.NegativeEdgeOrdering f t)
++  · erw [dif_pos hen] at hs hu
++    exact (M.edgeNegativeMeshFor f _ _ _ _).triangle_inter s hs u hu
++  erw [dif_neg hen] at hs hu
++  exact (M.unchangedMeshFor f _ _).triangle_inter s hs u hu
+ 
+ theorem convexHull_child_subset_parent (t : M.Triangle)
+     {s : Finset (M.RefinedVertex f)} (hs : s ∈ M.localMeshTriangles f t) :
+--- a/ClassificationOfSurfaces/Moise/PolygonalArc.lean
++++ b/ClassificationOfSurfaces/Moise/PolygonalArc.lean
+@@ -1188,7 +1188,7 @@
+       B.inSetGraph := by
+   intro v w hvw
+   rw [(B.segmentComplex i).vertexGraph_adj_iff] at hvw
+-  rw [B.inSetGraph_adj_iff]
++  apply (B.inSetGraph_adj_iff (v := v) (w := w)).mpr
+   obtain ⟨hedge, hsegment⟩ :=
+     (B.arrangementMesh.toPlaneComplex.mem_restrictedTo_simplexes_iff _).mp hvw.2
+   exact ⟨hvw.1, hedge, hsegment.trans (B.segment_subset i)⟩
+--- a/ClassificationOfSurfaces/Moise/PolygonalSchoenflies.lean
++++ b/ClassificationOfSurfaces/Moise/PolygonalSchoenflies.lean
+@@ -193,7 +193,7 @@
+   · subst j
+     have hfin :
+         ({i, i + 1} : Finset (ZMod J.n)) ∩ {i + 1, i + 1 + 1} = {i + 1} := by
+-      convert hadjacent i using 1; ring
++      simpa only [add_assoc, one_add_one_eq_two] using hadjacent i
+     change J.edgeSegment i ∩ J.edgeSegment (i + 1) = _
+     rw [hfin, show convexHull ℝ (J.vertex '' (({i + 1} :
+       Finset (ZMod J.n)) : Set (ZMod J.n))) = {J.vertex (i + 1)} by simp]
+@@ -205,7 +205,7 @@
+     have hfin :
+         ({j + 1, j + 1 + 1} : Finset (ZMod J.n)) ∩ {j, j + 1} = {j + 1} := by
+       rw [Finset.inter_comm]
+-      convert hadjacent j using 1; ring
++      simpa only [add_assoc, one_add_one_eq_two] using hadjacent j
+     rw [hprev]
+     change J.edgeSegment (j + 1) ∩ J.edgeSegment j = _
+     rw [hfin, show convexHull ℝ (J.vertex '' (({j + 1} :
+@@ -784,7 +784,7 @@
+     (hP : ∀ i, ∃ ε : ℝ, 0 < ε ∧ ∀ δ : ℝ, 0 < δ → δ < ε → P i δ) :
+     ∃ ε : ℝ, 0 < ε ∧ ∀ i, ∀ δ : ℝ, 0 < δ → δ < ε → P i δ := by
+   classical
+-  letI := Fintype.ofFinite I
++  let := Fintype.ofFinite I
+   let values : Finset ℝ := Finset.univ.image fun i => Classical.choose (hP i)
+   have hvalues : values.Nonempty := by
+     let i : I := Classical.choice inferInstance
+@@ -2182,7 +2182,7 @@
+   have hboundary :
+       M.boundaryEdges T.1 = (M.triangleEdges T.1).erase C.chordEdge := by
+     ext d
+-    rw [M.mem_boundaryEdges_iff, Finset.mem_erase]
++    erw [M.mem_boundaryEdges_iff, Finset.mem_erase]
+     constructor
+     · rintro ⟨hdT, hdcard, hdBoundary⟩
+       refine ⟨?_, Finset.mem_powersetCard.mpr ⟨hdT, hdcard⟩⟩
+@@ -3009,7 +3009,7 @@
+     (Set.subset_univ _)
+   obtain ⟨a, -, ha⟩ := triangle_ambient_homeomorphic hC hC'
+   refine ⟨h.trans (a.trans h'.symm), ?_⟩
+-  simp only [Homeomorph.trans_apply]
++  change (fun x => h'.symm (a (h x))) '' J.carrier = J'.carrier
+   rw [← Set.image_image h'.symm (fun x => a (h x)), ← Set.image_image a h]
+   rw [hJC, ha, ← hJ'C']
+   rw [Set.image_image]
+--- a/ClassificationOfSurfaces/Moise/PolygonalCrosscut.lean
++++ b/ClassificationOfSurfaces/Moise/PolygonalCrosscut.lean
+@@ -371,7 +371,7 @@
+   simp only [zero_add, one_add_one_eq_two, hbase, Set.mem_singleton_iff] at hxBase
+   exact J.vertex_one_not_mem_insertZero_last hp hp0 hp1 (hxBase ▸ hxLast)
+ 
+-private theorem natCast_eq_natCast_of_lt {n m l : ℕ} [NeZero n]
++private theorem natCast_eq_natCast_of_lt {n m l : ℕ}
+     (hm : m < n) (hl : l < n) (h : (m : ZMod n) = (l : ZMod n)) : m = l := by
+   have hv := congrArg ZMod.val h
+   rwa [ZMod.val_natCast_of_lt hm, ZMod.val_natCast_of_lt hl] at hv
+@@ -415,7 +415,7 @@
+     (i j : ZMod (J.n + 1)) (hij : i ≠ j) (hprev : i ≠ j + 1)
+     (hnext : j ≠ i + 1) :
+     J.insertZeroEdgeSegment p i ∩ J.insertZeroEdgeSegment p j = ∅ := by
+-  letI : Fact (1 < J.n) := ⟨by have := J.three_le; omega⟩
++  let : Fact (1 < J.n) := ⟨by have := J.three_le; omega⟩
+   let m := i.val
+   let l := j.val
+   have hm : m < J.n + 1 := i.val_lt
+@@ -665,9 +665,11 @@
+ theorem insertZero_carrier (J : PolygonalCircle) (p : Plane) (hp : p ∈ J.edgeSegment 0)
+     (hp0 : p ≠ J.vertex 0) (hp1 : p ≠ J.vertex 1) :
+     (J.insertZero p hp hp0 hp1).carrier = J.carrier := by
++  change (⋃ i : ZMod (J.n + 1), J.insertZeroEdgeSegment p i) =
++    ⋃ i : ZMod J.n, J.edgeSegment i
+   apply Set.Subset.antisymm
+   · intro x hx
+-    simp only [carrier, insertZero_n, Set.mem_iUnion] at hx ⊢
++    simp only [Set.mem_iUnion] at hx ⊢
+     obtain ⟨i, hi⟩ := hx
+     let m := i.val
+     have hm : m < J.n + 1 := i.val_lt
+@@ -685,7 +687,7 @@
+     rw [J.insertZeroEdgeSegment_middle p hmpos hmlt] at hi
+     exact ⟨(m : ZMod J.n), hi⟩
+   · intro x hx
+-    simp only [carrier, insertZero_n, Set.mem_iUnion] at hx ⊢
++    simp only [Set.mem_iUnion] at hx ⊢
+     obtain ⟨i, hi⟩ := hx
+     by_cases hi0 : i = 0
+     · subst i
+@@ -697,17 +699,14 @@
+       rw [← hsplit] at hi'
+       rcases hi' with hi' | hi'
+       · refine ⟨(J.n : ZMod (J.n + 1)), ?_⟩
+-        change x ∈ J.insertZeroEdgeSegment p (J.n : ZMod (J.n + 1))
+         rwa [J.insertZeroEdgeSegment_last]
+       · refine ⟨0, ?_⟩
+-        change x ∈ J.insertZeroEdgeSegment p 0
+         rwa [J.insertZeroEdgeSegment_zero]
+     · let m := i.val
+       have hmpos : 0 < m := Nat.pos_of_ne_zero fun hm0 =>
+         hi0 ((ZMod.val_eq_zero i).mp hm0)
+       have hmlt : m < J.n := i.val_lt
+       refine ⟨(m : ZMod (J.n + 1)), ?_⟩
+-      change x ∈ J.insertZeroEdgeSegment p (m : ZMod (J.n + 1))
+       rw [J.insertZeroEdgeSegment_middle p hmpos hmlt]
+       rwa [ZMod.natCast_zmod_val i]
+ 
+@@ -717,9 +716,9 @@
+   three_le := J.three_le
+   vertex i := J.vertex (i + a)
+   adjacent_ne i := by
+-    convert J.adjacent_ne (i + a) using 1; ring
++    simpa only [add_right_comm] using J.adjacent_ne (i + a)
+   consecutive_inter i := by
+-    convert J.consecutive_inter (i + a) using 1 <;> ring
++    simpa only [add_right_comm] using J.consecutive_inter (i + a)
+   nonadjacent_disjoint i j hij hprev hnext := by
+     have h := J.nonadjacent_disjoint (i + a) (j + a)
+       (fun h => hij (add_right_cancel h))
+@@ -729,7 +728,7 @@
+       (fun h => hnext (add_right_cancel (by calc
+         j + a = i + a + 1 := h
+         _ = (i + 1) + a := by ring)))
+-    convert h using 1; ring
++    simpa only [add_right_comm] using h
+ 
+ @[simp] theorem rotate_n (J : PolygonalCircle) (a : ZMod J.n) :
+     (J.rotate a).n = J.n := rfl
+@@ -739,26 +738,17 @@
+ 
+ theorem rotate_edgeSegment (J : PolygonalCircle) (a i : ZMod J.n) :
+     (J.rotate a).edgeSegment i = J.edgeSegment (i + a) := by
+-  unfold edgeSegment
+-  rw [rotate_vertex, rotate_vertex]
+-  congr 2
+-  exact add_right_comm i (1 : ZMod J.n) a
++  change segment ℝ (J.vertex (i + a)) (J.vertex (i + 1 + a)) =
++    segment ℝ (J.vertex (i + a)) (J.vertex (i + a + 1))
++  rw [add_right_comm i (1 : ZMod J.n) a]
+ 
+ theorem rotate_carrier (J : PolygonalCircle) (a : ZMod J.n) :
+     (J.rotate a).carrier = J.carrier := by
+   change (⋃ i : ZMod J.n, (J.rotate a).edgeSegment i) =
+     ⋃ i : ZMod J.n, J.edgeSegment i
+-  apply Set.Subset.antisymm
+-  · intro p hp
+-    simp only [Set.mem_iUnion] at hp ⊢
+-    obtain ⟨i, hi⟩ := hp
+-    exact ⟨i + a, by rwa [J.rotate_edgeSegment a i] at hi⟩
+-  · intro p hp
+-    simp only [Set.mem_iUnion] at hp ⊢
+-    obtain ⟨i, hi⟩ := hp
+-    refine ⟨i - a, ?_⟩
+-    rw [J.rotate_edgeSegment]
+-    simpa using hi
++  trans ⋃ i : ZMod J.n, J.edgeSegment (i + a)
++  · exact Set.iUnion_congr fun i => J.rotate_edgeSegment a i
++  · exact (Equiv.addRight a).surjective.iUnion_comp J.edgeSegment
+ 
+ /-- The bounded and unbounded complementary components depend only on the polygon carrier, not
+ on its cyclic indexing. -/
+@@ -1063,10 +1053,10 @@
+     exact this.symm
+   refine ⟨i, d.val, ?_, d.val_lt, ?_, ?_⟩
+   · exact Nat.pos_of_ne_zero fun h => hd (d.val_eq_zero.mp h)
+-  · rw [J.rotate_edgeSegment]
++  · erw [J.rotate_edgeSegment]
+     convert hi using 1
+     exact congrArg J.edgeSegment (zero_add i)
+-  · rw [J.rotate_edgeSegment]
++  · erw [J.rotate_edgeSegment]
+     have hcast : (d.val : ZMod J.n) = d := ZMod.natCast_zmod_val d
+     rw [hcast]
+     simpa [d] using hj
+@@ -1177,7 +1167,7 @@
+ theorem edgeBeforeChord_inter_chord {k : ℕ} (hk2 : 2 ≤ k) (hk : k + 1 < J.n)
+     (hP : J.vertex 0 = C.P) (hQ : J.vertex (k : ZMod J.n) = C.Q) :
+     J.edgeSegment ((k - 1 : ℕ) : ZMod J.n) ∩ segment ℝ C.Q C.P = {C.Q} := by
+-  letI : Fact (1 < J.n) := ⟨by omega⟩
++  let : Fact (1 < J.n) := ⟨by omega⟩
+   have hkpos : 0 < k := by omega
+   have hkmem : C.Q ∈ J.edgeSegment ((k - 1 : ℕ) : ZMod J.n) := by
+     rw [← hQ]
+@@ -1220,7 +1210,7 @@
+ theorem chord_inter_firstEdge {k : ℕ} (hk2 : 2 ≤ k) (hk : k + 1 < J.n)
+     (hP : J.vertex 0 = C.P) (hQ : J.vertex (k : ZMod J.n) = C.Q) :
+     segment ℝ C.Q C.P ∩ J.edgeSegment 0 = {C.P} := by
+-  letI : Fact (1 < J.n) := ⟨by omega⟩
++  let : Fact (1 < J.n) := ⟨by omega⟩
+   have hQnot : C.Q ∉ J.edgeSegment 0 := by
+     rw [← hQ]
+     intro hmem
+@@ -1255,7 +1245,7 @@
+     (hk : k < J.n) (hP : J.vertex 0 = C.P)
+     (hQ : J.vertex (k : ZMod J.n) = C.Q) :
+     Disjoint (segment ℝ C.Q C.P) (J.edgeSegment (m : ZMod J.n)) := by
+-  letI : Fact (1 < J.n) := ⟨by omega⟩
++  let : Fact (1 < J.n) := ⟨by omega⟩
+   have hPnot : C.P ∉ J.edgeSegment (m : ZMod J.n) := by
+     rw [← hP]
+     intro hmem
+@@ -1353,7 +1343,7 @@
+     forwardCutEdgeSegment (J := J) k i ∩
+       forwardCutEdgeSegment (J := J) k (i + 1) =
+         {forwardCutVertex (J := J) k (i + 1)} := by
+-  letI : Fact (1 < k + 1) := ⟨by omega⟩
++  let : Fact (1 < k + 1) := ⟨by omega⟩
+   let m := i.val
+   have hm : m < k + 1 := i.val_lt
+   have hcast : (m : ZMod (k + 1)) = i := ZMod.natCast_zmod_val i
+@@ -1403,7 +1393,7 @@
+     (hnext : j ≠ i + 1) :
+     forwardCutEdgeSegment (J := J) k i ∩
+       forwardCutEdgeSegment (J := J) k j = ∅ := by
+-  letI : Fact (1 < J.n) := ⟨by omega⟩
++  let : Fact (1 < J.n) := ⟨by omega⟩
+   let m := i.val
+   let l := j.val
+   have hm : m < k + 1 := i.val_lt
+@@ -1697,7 +1687,7 @@
+ theorem forwardArc_inter_backwardArc {k : ℕ} (hk2 : 2 ≤ k) (hk : k + 1 < J.n)
+     (hP : J.vertex 0 = C.P) (hQ : J.vertex (k : ZMod J.n) = C.Q) :
+     forwardArc (J := J) k ∩ backwardArc (J := J) k = {C.P, C.Q} := by
+-  letI : Fact (1 < J.n) := ⟨by omega⟩
++  let : Fact (1 < J.n) := ⟨by omega⟩
+   apply Set.Subset.antisymm
+   · rintro x ⟨hxF, hxB⟩
+     simp only [forwardArc, Set.mem_iUnion] at hxF
+@@ -1901,7 +1891,7 @@
+     (J.rotate a).EdgeCrossed i P ↔ J.EdgeCrossed (i + a) P := by
+   change SegmentCrossed (J.vertex (i + a)) (J.vertex ((i + 1) + a)) P ↔
+     SegmentCrossed (J.vertex (i + a)) (J.vertex (i + a + 1)) P
+-  abel
++  rw [add_right_comm i (1 : ZMod J.n) a]
+ 
+ namespace ProperChord
+ 
+@@ -1912,7 +1902,7 @@
+     (hQ : J.vertex (k : ZMod J.n) = C.Q) (hm : m < k) (P : Plane) :
+     (C.forwardCutCircle hk2 hk hP hQ).EdgeCrossed (m : ZMod (k + 1)) P ↔
+       J.EdgeCrossed (m : ZMod J.n) P := by
+-  rw [edgeCrossed_iff_segmentCrossed, edgeCrossed_iff_segmentCrossed]
++  erw [edgeCrossed_iff_segmentCrossed, edgeCrossed_iff_segmentCrossed]
+   change SegmentCrossed (forwardCutVertex (J := J) k (m : ZMod (k + 1)))
+       (forwardCutVertex (J := J) k ((m : ZMod (k + 1)) + 1)) P ↔
+     SegmentCrossed (J.vertex (m : ZMod J.n)) (J.vertex ((m : ZMod J.n) + 1)) P
+@@ -1927,7 +1917,7 @@
+     (hQ : J.vertex (k : ZMod J.n) = C.Q) (P : Plane) :
+     (C.forwardCutCircle hk2 hk hP hQ).EdgeCrossed (k : ZMod (k + 1)) P ↔
+       SegmentCrossed C.P C.Q P := by
+-  rw [edgeCrossed_iff_segmentCrossed]
++  erw [edgeCrossed_iff_segmentCrossed]
+   change SegmentCrossed (forwardCutVertex (J := J) k (k : ZMod (k + 1)))
+       (forwardCutVertex (J := J) k ((k : ZMod (k + 1)) + 1)) P ↔
+     SegmentCrossed C.P C.Q P
+@@ -2802,7 +2792,7 @@
+ theorem disjoint_side_triangles :
+     Disjoint C.side13Mesh.triangles C.side23Mesh.triangles := by
+   classical
+-  rw [Finset.disjoint_left]
++  erw [Finset.disjoint_left]
+   intro t ht13 ht23
+   have h13 := (C.mem_side13Mesh_triangles_iff.mp ht13).2
+   have h23 := (C.mem_side23Mesh_triangles_iff.mp ht23).2
+--- a/ClassificationOfSurfaces/Moise/PlaneCycle.lean
++++ b/ClassificationOfSurfaces/Moise/PlaneCycle.lean
+@@ -168,8 +168,8 @@
+       exact SimpleGraph.Walk.length_map (.ofLE hle) p
+     have hmap (n : ℕ) : p'.getVert n = p.getVert n := by
+       change (SimpleGraph.Walk.map (.ofLE hle) p).getVert n = p.getVert n
+-      rw [SimpleGraph.Walk.getVert_map]
+-      exact SimpleGraph.Hom.ofLE_apply hle (p.getVert n)
++      exact (SimpleGraph.Walk.getVert_map (.ofLE hle) p n).trans
++        (SimpleGraph.Hom.ofLE_apply hle (p.getVert n))
+     apply Set.Subset.antisymm
+     · intro x hx
+       obtain ⟨i, hi⟩ := K.exists_walkSegment_of_mem_range p'
+--- a/ClassificationOfSurfaces/FiniteCyclicP1.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicP1.lean
+@@ -401,7 +401,6 @@
+     (expand P a).boundary (faceEquiv P a f) =
+       expandWord a (P.boundary f) := by
+   simp [boundary, List.get_eq_getElem, expand, faceEquiv]
+-  rfl
+ 
+ /-- P1 copies every retained edge's facewise multiplicity. -/
+ theorem faceEdgeMultiplicity_expand_castSucc

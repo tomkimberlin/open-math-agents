@@ -1,0 +1,11 @@
+ClassificationOfSurfaces.Moise.AmbientHomeomorph
+ClassificationOfSurfaces.Moise.CommonSubdivision
+ClassificationOfSurfaces.Moise.ConeExtension
+ClassificationOfSurfaces.Moise.ElementaryMove
+ClassificationOfSurfaces.Moise.GeometricTriangulation
+ClassificationOfSurfaces.Moise.LineSubdivision
+ClassificationOfSurfaces.Moise.PlaneComplex
+ClassificationOfSurfaces.Moise.PolygonalCrosscut
+ClassificationOfSurfaces.Moise.PolygonalJordan
+ClassificationOfSurfaces.Moise.PolygonalSchoenflies
+ClassificationOfSurfaces.Moise.ThinKiteMove

@@ -1,0 +1,1110 @@
+--- a/HomologyH1.lean
++++ b/HomologyH1.lean
+@@ -29,7 +29,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ abbrev integralCoefficient : ModuleCat.{u} Int :=
+   ModuleCat.of Int (ULift.{u} Int)
+@@ -121,7 +121,7 @@
+   rw [CategoryTheory.Functor.map_id, HomologicalComplex.homologyMap_id] at hid
+   exact hid
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ end FzIntegralRelativeChains
+ 
+@@ -141,7 +141,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ abbrev integralSimplex (n : Nat) := stdSimplex Real (Fin (n + 1))
+ 
+@@ -296,7 +296,7 @@
+       intro s _
+       exact (integralChainCoordinates_generator s _).symm
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ end FzIntegralChainCoordinates
+ 
+@@ -315,7 +315,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+ 
+@@ -398,7 +398,7 @@
+   exact (kernelCompMono _ (integralHomologyZeroAugmentation Y)).symm ≪≫
+     kernelIsoOfEq (integralHomologyZeroAugmentation_natural f)
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ end FzIntegralHomologyZero
+ 
+@@ -416,7 +416,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ private def integralPairSum :
+     ModuleCat.of Int (Bool → ULift.{u} Int) ⟶ integralCoefficient :=
+@@ -531,7 +531,7 @@
+   exact integralTwoComponentsAugmentationKernelIso S
+     ((integralZerothHomotopyEquivOfTotallyDisconnected S).trans integralZeroSphereEquivBool)
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ end FzIntegralZeroSphere
+ 
+@@ -551,7 +551,7 @@
+ 
+ universe u v
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ variable {X : Type u} [TopologicalSpace X] {I : Type v}
+ 
+@@ -645,7 +645,7 @@
+   intro a b h
+   exact Subtype.ext h
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ end FzIntegralSmallChains
+ 
+@@ -664,7 +664,7 @@
+ 
+ universe u v
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+   {I : Type v}
+@@ -811,7 +811,7 @@
+     · exact integralSubspaceChains_range_le_small _ A true (fun _ h => h) n
+     · exact integralSubspaceChains_range_le_small _ B false (fun _ h => h) n
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ end FzIntegralChainSupport
+ 
+@@ -829,7 +829,7 @@
+ 
+ universe u v w
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ abbrev integralOrderedChains (V : Type u) (k : Nat) :=
+   (Fin k → V) →₀ Int
+@@ -970,7 +970,7 @@
+     exact Fin.cases rfl (fun _ => rfl) i
+   exact LinearMap.congr_fun h c
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ end FzIntegralOrderedChains
+ 
+@@ -989,7 +989,7 @@
+ 
+ universe u v
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ def integralOrderedSubdivision {V : Type u}
+     (b : ∀ n : Nat, (Fin (n + 1) → V) → V) (k : Nat) :
+@@ -1239,7 +1239,7 @@
+       · exact hA k v (hc v hvc)
+       · exact htA ⟨i, rfl⟩
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ end FzIntegralOrderedSubdivision
+ 
+@@ -1256,7 +1256,7 @@
+ 
+ open scoped BigOperators
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ def integralSimplexVertices (n : Nat) : Fin (n + 1) → integralSimplex n :=
+   fun i => stdSimplex.vertex (S := Real) i
+@@ -1540,7 +1540,7 @@
+         (((n : Real) / (n + 1)) ^ r * D) (by positivity) huD w hwu'
+       simpa only [pow_succ', mul_assoc] using hbound
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ end FzIntegralSimplexSubdivisionGeometry
+ 
+@@ -1559,7 +1559,7 @@
+ 
+ universe u v
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] {I : Type v}
+ 
+@@ -1676,7 +1676,7 @@
+   intro v _
+   exact hgen v (c v)
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ end FzIntegralTupleRealization
+ 
+@@ -1695,7 +1695,7 @@
+ 
+ universe u v
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ def integralBarycentricSubdivision (X : Type u) [TopologicalSpace X] :
+     integralChains X ⟶ integralChains X := by
+@@ -2269,7 +2269,7 @@
+   rw [hk, pow_add, CategoryTheory.End.mul_def]
+   exact hpow (k - count s) n _ (hcount s)
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ end FzIntegralSubdivision
+ 
+@@ -2288,7 +2288,7 @@
+ 
+ universe u v
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ private theorem integralHomologyπ_eq_zero_iff
+     (K : ChainComplex (ModuleCat.{u} Int) Nat) (n : Nat) (z : K.cycles n) :
+@@ -2440,7 +2440,7 @@
+   rw [quasiIsoAt_iff_isIso_homologyMap]
+   exact integralSmallChainInclusion_homology_isIso U hU hcover n
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ end FzIntegralSmallHomology
+ 
+@@ -2458,7 +2458,7 @@
+ 
+ universe u v
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ variable {X : Type u} [TopologicalSpace X] {I : Type v}
+ 
+@@ -2582,7 +2582,7 @@
+   let := integralSmallRelativeComparison_quasiIso U hU hcover A
+   infer_instance
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ end FzIntegralSmallRelativeChains
+ 
+@@ -2601,7 +2601,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ private theorem integralCokernelMap_isIso
+     {K₁ K₂ L₁ L₂ : ChainComplex (ModuleCat.{u} Int) Nat}
+@@ -2766,7 +2766,7 @@
+   rw [← hfactor, HomologicalComplex.homologyMap_comp]
+   infer_instance
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ end FzIntegralExcision
+ 
+@@ -2785,7 +2785,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ variable {X : Type u} [TopologicalSpace X]
+ 
+@@ -2861,7 +2861,7 @@
+     (asIso (HomologicalComplex.homologyMap e 1)).symm ≪≫
+     (S.homology_exact₁ 1 0 rfl).fIsKernel.conePointUniqueUpToIso (limit.isLimit _)
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ end FzIntegralCoverHomology
+ 
+@@ -2880,7 +2880,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ def integralHomologyIsoOfHomotopyEquiv
+     {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+@@ -2902,7 +2902,7 @@
+     simpa only [CategoryTheory.Functor.map_id, HomologicalComplex.homologyMap_id] using
+       H.congr_homologyMap_singularChainComplexFunctor integralCoefficient n
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ end FzIntegralHomologyEquiv
+ 
+@@ -2921,7 +2921,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ /-- Radial normalization gives an equivalence with punctured space. -/
+ def puncturedSpaceSphereHomotopyEquiv
+@@ -3029,7 +3029,7 @@
+   exact ⟨((H.trans G).toHomotopyEquiv).trans
+     (puncturedSpaceSphereHomotopyEquiv (EuclideanSpace Real (Fin (n + 1))))⟩
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ end FzSphereOpenCover
+ 
+@@ -3048,7 +3048,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ def intersectionPreimageHomeomorph
+     {X : Type u} [TopologicalSpace X] (A B : Set X) :
+@@ -3073,7 +3073,7 @@
+     integralHomologyIsoOfHomotopyEquiv
+       (((intersectionPreimageHomeomorph A B).symm.toHomotopyEquiv).trans hAB) (n + 1)⟩
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ end FzIntegralSphereHomology
+ 
+@@ -3093,7 +3093,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ def integralSphereH1Iso :
+     integralHomology (sphere (0 : EuclideanSpace Real (Fin 2)) 1) 1 ≅
+@@ -3129,14 +3129,14 @@
+       integralCoefficient :=
+   integralSphereHomologySuccIso 0 ≪≫ integralSphereH1Iso
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH1.Poincare.Topology
+ 
+ end FzIntegralSphereBase
+ 
+ noncomputable section CoeffBridge
+ 
+ open CategoryTheory Limits AlgebraicTopology
+-namespace IntegralComparison
++namespace OMA.SurfaceHomologyH1.IntegralComparison
+ abbrev U := forget₂ (ModuleCat.{0} ℤ) AddCommGrpCat.{0}
+ abbrev R := ModuleCat.of ℤ (ULift.{0} ℤ)
+ abbrev coeff : U.obj R ≅ AddCommGrpCat.of ℤ := (AddEquiv.ulift : ULift.{0} ℤ ≃+ ℤ).toAddCommGrpIso
+@@ -3170,17 +3170,17 @@
+   let q := (HomologicalComplex.homologyFunctor AddCommGrpCat _ n).mapIso (chainIso X)
+   exact e ≪≫ q ≪≫ (C.sc n).mapHomologyIso U
+ 
+-end IntegralComparison
++end OMA.SurfaceHomologyH1.IntegralComparison
+ 
+ end CoeffBridge
+ 
+ open AlgebraicTopology CategoryTheory Limits
+-open Poincare.Topology IntegralComparison
+-
+-theorem OMA.solution : OMA.R_PoincareConjecture_poincare_conjecture_variants_dimension_two_R1.H1 := by
++open OMA.SurfaceHomologyH1.Poincare.Topology OMA.SurfaceHomologyH1.IntegralComparison
++
++theorem OMA.SurfaceExclusions.sphereHomology : OMA.R_PoincareConjecture_poincare_conjecture_variants_dimension_two_R1.H1 := by
+   intro h
+   let X := TopCat.of (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+-  let e := IntegralComparison.homologyIso X 2 ≪≫ IntegralComparison.U.mapIso integralSphereH2Iso ≪≫ IntegralComparison.coeff
++  let e := OMA.SurfaceHomologyH1.IntegralComparison.homologyIso X 2 ≪≫ OMA.SurfaceHomologyH1.IntegralComparison.U.mapIso integralSphereH2Iso ≪≫ OMA.SurfaceHomologyH1.IntegralComparison.coeff
+   have hz : IsZero (AddCommGrpCat.of ℤ) := h.of_iso e.symm
+   have eq : (0 : ℤ) = 1 := (AddCommGrpCat.isZero_iff_subsingleton.mp hz).elim _ _
+   omega
+--- a/HomologyH2.lean
++++ b/HomologyH2.lean
+@@ -30,7 +30,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ abbrev integralCoefficient : ModuleCat.{u} Int :=
+   ModuleCat.of Int (ULift.{u} Int)
+@@ -122,7 +122,7 @@
+   rw [CategoryTheory.Functor.map_id, HomologicalComplex.homologyMap_id] at hid
+   exact hid
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralRelativeChains
+@@ -144,7 +144,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ abbrev integralSimplex (n : Nat) := stdSimplex Real (Fin (n + 1))
+ 
+@@ -299,7 +299,7 @@
+       intro s _
+       exact (integralChainCoordinates_generator s _).symm
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralChainCoordinates
+@@ -321,7 +321,7 @@
+ 
+ universe u v
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ variable {X : Type u} [TopologicalSpace X] {I : Type v}
+ 
+@@ -415,7 +415,7 @@
+   intro a b h
+   exact Subtype.ext h
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralSmallChains
+@@ -436,7 +436,7 @@
+ 
+ universe u v
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+   {I : Type v}
+@@ -595,7 +595,7 @@
+     · exact integralSubspaceChains_range_le_small _ A true (fun _ h => h) n
+     · exact integralSubspaceChains_range_le_small _ B false (fun _ h => h) n
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralChainSupport
+@@ -615,7 +615,7 @@
+ 
+ universe u v w
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ abbrev integralOrderedChains (V : Type u) (k : Nat) :=
+   (Fin k → V) →₀ Int
+@@ -756,7 +756,7 @@
+     exact Fin.cases rfl (fun _ => rfl) i
+   exact LinearMap.congr_fun h c
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralOrderedChains
+@@ -777,7 +777,7 @@
+ 
+ universe u v
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ def integralOrderedSubdivision {V : Type u}
+     (b : ∀ n : Nat, (Fin (n + 1) → V) → V) (k : Nat) :
+@@ -1027,7 +1027,7 @@
+       · exact hA k v (hc v hvc)
+       · exact htA ⟨i, rfl⟩
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralOrderedSubdivision
+@@ -1046,7 +1046,7 @@
+ section
+ open scoped BigOperators
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ def integralSimplexVertices (n : Nat) : Fin (n + 1) → integralSimplex n :=
+   fun i => stdSimplex.vertex (S := Real) i
+@@ -1330,7 +1330,7 @@
+         (((n : Real) / (n + 1)) ^ r * D) (by positivity) huD w hwu'
+       simpa only [pow_succ', mul_assoc] using hbound
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralSimplexSubdivisionGeometry
+@@ -1351,7 +1351,7 @@
+ 
+ universe u v
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] {I : Type v}
+ 
+@@ -1468,7 +1468,7 @@
+   intro v _
+   exact hgen v (c v)
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralTupleRealization
+@@ -1489,7 +1489,7 @@
+ 
+ universe u v
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ def integralBarycentricSubdivision (X : Type u) [TopologicalSpace X] :
+     integralChains X ⟶ integralChains X := by
+@@ -2063,7 +2063,7 @@
+   rw [hk, pow_add, CategoryTheory.End.mul_def]
+   exact hpow (k - count s) n _ (hcount s)
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralSubdivision
+@@ -2084,7 +2084,7 @@
+ 
+ universe u v
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ private theorem integralHomologyπ_eq_zero_iff
+     (K : ChainComplex (ModuleCat.{u} Int) Nat) (n : Nat) (z : K.cycles n) :
+@@ -2236,7 +2236,7 @@
+   rw [quasiIsoAt_iff_isIso_homologyMap]
+   exact integralSmallChainInclusion_homology_isIso U hU hcover n
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralSmallHomology
+@@ -2256,7 +2256,7 @@
+ 
+ universe u v
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ variable {X : Type u} [TopologicalSpace X] {I : Type v}
+ 
+@@ -2380,7 +2380,7 @@
+   let := integralSmallRelativeComparison_quasiIso U hU hcover A
+   infer_instance
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralSmallRelativeChains
+@@ -2401,7 +2401,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ private theorem integralCokernelMap_isIso
+     {K₁ K₂ L₁ L₂ : ChainComplex (ModuleCat.{u} Int) Nat}
+@@ -2566,7 +2566,7 @@
+   rw [← hfactor, HomologicalComplex.homologyMap_comp]
+   infer_instance
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralExcision
+@@ -2593,7 +2593,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ variable {X : Type u} [TopologicalSpace X]
+ 
+@@ -2968,7 +2968,7 @@
+       integralRelativeRestriction (Set.subset_union_left : A ⊆ A ∪ B) :=
+   cokernel.π_desc _ _ _
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralMayerVietoris
+@@ -2989,7 +2989,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ variable {X : Type u} [TopologicalSpace X]
+ 
+@@ -3185,7 +3185,7 @@
+   let := integralSumComparison_quasiIso A B hA hB
+   infer_instance
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralMayerVietorisExcision
+@@ -3206,7 +3206,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ variable {X : Type u} [TopologicalSpace X]
+ 
+@@ -3417,7 +3417,7 @@
+   · exact (ModuleCat.isZero_iff_subsingleton.mp hK₀).elim _ _
+   · exact (ModuleCat.isZero_iff_subsingleton.mp hL₀).elim _ _
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralSupportMayerVietoris
+@@ -3438,7 +3438,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+ 
+@@ -3600,7 +3600,7 @@
+   simp only [Category.assoc, Iso.hom_inv_id_assoc]
+   rw [hT, ← Category.assoc f, hchart, Category.assoc]
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralChartSupport
+@@ -3622,7 +3622,7 @@
+ 
+ universe u v
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ variable {X : Type u} [TopologicalSpace X]
+ 
+@@ -3737,7 +3737,7 @@
+         rw [← ConcreteCategory.comp_apply, integralSupportHomologyRestriction_comp]
+         exact ha x (Set.mem_union_right _ hx)
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralFiniteSupport
+@@ -3758,7 +3758,7 @@
+ 
+ universe u v
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ variable {X : Type u} [TopologicalSpace X]
+ 
+@@ -3830,7 +3830,7 @@
+       integralSupportHomologyRestriction (hKL.trans hLD) n a :=
+   congrArg (fun f => f a) (integralSupportHomologyRestriction_comp hKL hLD n)
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralCompactGluing
+@@ -3851,7 +3851,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ /-- Radial normalization gives an equivalence with punctured space. -/
+ def puncturedSpaceSphereHomotopyEquiv
+@@ -3959,7 +3959,7 @@
+   exact ⟨((H.trans G).toHomotopyEquiv).trans
+     (puncturedSpaceSphereHomotopyEquiv (EuclideanSpace Real (Fin (n + 1))))⟩
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzSphereOpenCover
+@@ -3980,7 +3980,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ section
+ variable {E : Type u} [NormedAddCommGroup E]
+@@ -4005,7 +4005,7 @@
+ 
+ end
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ end FzClosedBallComplement
+ 
+@@ -4027,7 +4027,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace Real E]
+ 
+@@ -4120,7 +4120,7 @@
+       map_one_left y := Subtype.ext (hH1 y) }
+   exact ⟨i, j, ⟨HO⟩, ⟨HP⟩⟩
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzCompactConvexComplement
+@@ -4141,7 +4141,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ variable {X : Type u} [TopologicalSpace X]
+ 
+@@ -4196,7 +4196,7 @@
+       (integral_contractible_homology_isZero B (n + 2) (by omega))
+       (integral_contractible_homology_isZero B (n + 1) (by omega))
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralCoverHomology
+@@ -4217,7 +4217,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ def integralHomologyIsoOfHomotopyEquiv
+     {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+@@ -4239,7 +4239,7 @@
+     simpa only [CategoryTheory.Functor.map_id, HomologicalComplex.homologyMap_id] using
+       H.congr_homologyMap_singularChainComplexFunctor integralCoefficient n
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralHomologyEquiv
+@@ -4260,7 +4260,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ def intersectionPreimageHomeomorph
+     {X : Type u} [TopologicalSpace X] (A B : Set X) :
+@@ -4272,7 +4272,7 @@
+   continuous_toFun := by fun_prop
+   continuous_invFun := by fun_prop
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralSphereHomology
+@@ -4294,7 +4294,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ variable {X : Type u} [TopologicalSpace X]
+ 
+@@ -4306,7 +4306,7 @@
+     (integral_contractible_homology_isZero X (n + 2) (by omega))
+     (integral_contractible_homology_isZero X (n + 1) (by omega))
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralAmbientRelative
+@@ -4325,7 +4325,7 @@
+ open CategoryTheory Limits Metric
+ open scoped ContinuousMap Topology
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ section
+ private theorem zeroSphere_positive_homology_isZero (n : Nat) (hn : n ≠ 0) :
+@@ -4367,7 +4367,7 @@
+ 
+ end
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ end GnIntegralSphereVanishing
+ 
+@@ -4388,7 +4388,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace Real E]
+ 
+@@ -4444,7 +4444,7 @@
+           ((punctureTranslationHomeomorph x).toHomotopyEquiv.trans
+             (puncturedSpaceSphereHomotopyEquiv (EuclideanSpace Real (Fin (k + 2)))))) (n + k + 2))
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end GnIntegralConvexSupport
+@@ -4467,7 +4467,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ variable {X : Type u} [TopologicalSpace X]
+ 
+@@ -4611,7 +4611,7 @@
+   rw [hz] at he
+   exact he.trans hboundary
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralSupportLocalization
+@@ -4634,7 +4634,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ variable {X : Type u} [TopologicalSpace X]
+ 
+@@ -4727,7 +4727,7 @@
+   rw [homologyMap_comp] at he
+   exact he.trans hb
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralSupportContinuity
+@@ -4748,7 +4748,7 @@
+ 
+ universe u v
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ theorem exists_finite_closedBall_support_neighborhood
+     {X : Type u} [PseudoMetricSpace X]
+@@ -4913,7 +4913,7 @@
+   rw [hc, map_zero] at hca
+   exact hca.symm
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end GnIntegralCompactSupport
+@@ -4935,7 +4935,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ variable {k : Nat}
+ 
+@@ -4986,7 +4986,7 @@
+     rw [← he, map_zero] at hm
+     exact hm.symm
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end GnIntegralManifoldSupport
+@@ -5006,7 +5006,7 @@
+ 
+ universe u
+ 
+-namespace Poincare.Topology
++namespace OMA.SurfaceHomologyH2.Poincare.Topology
+ 
+ variable {X : Type u} [TopologicalSpace X]
+ 
+@@ -5030,7 +5030,7 @@
+   rw [integralSubspaceChains_empty]
+   infer_instance
+ 
+-end Poincare.Topology
++end OMA.SurfaceHomologyH2.Poincare.Topology
+ end 
+ 
+ end FzIntegralSupportUniv
+@@ -5039,7 +5039,7 @@
+ 
+ open CategoryTheory Limits AlgebraicTopology
+ section
+-namespace IntegralComparison
++namespace OMA.SurfaceHomologyH2.IntegralComparison
+ abbrev U := forget₂ (ModuleCat.{0} ℤ) AddCommGrpCat.{0}
+ abbrev R := ModuleCat.of ℤ (ULift.{0} ℤ)
+ abbrev coeff : U.obj R ≅ AddCommGrpCat.of ℤ := (AddEquiv.ulift : ULift.{0} ℤ ≃+ ℤ).toAddCommGrpIso
+@@ -5073,7 +5073,7 @@
+   let q := (HomologicalComplex.homologyFunctor AddCommGrpCat _ n).mapIso (chainIso X)
+   exact e ≪≫ q ≪≫ (C.sc n).mapHomologyIso U
+ 
+-end IntegralComparison
++end OMA.SurfaceHomologyH2.IntegralComparison
+ end 
+ 
+ end CoeffBridge
+@@ -5229,7 +5229,7 @@
+ noncomputable section GnManCore
+ 
+ open Set Filter CategoryTheory Limits AlgebraicTopology HomologicalComplex
+-open Poincare.Topology
++open OMA.SurfaceHomologyH2.Poincare.Topology
+ open scoped Topology
+ section
+ namespace VanishTop
+@@ -5309,7 +5309,7 @@
+ end GnManCore
+ 
+ open Set CategoryTheory Limits AlgebraicTopology HomologicalComplex
+-open Poincare.Topology
++open OMA.SurfaceHomologyH2.Poincare.Topology
+ noncomputable section
+ namespace VanishTop
+ 
+@@ -5361,10 +5361,10 @@
+ end VanishTop
+ end
+ 
+-theorem OMA.solution : OMA.R_PoincareConjecture_poincare_conjecture_variants_dimension_two_R1.H2 := by
++theorem OMA.SurfaceExclusions.noncompactVanishing : OMA.R_PoincareConjecture_poincare_conjecture_variants_dimension_two_R1.H2 := by
+   intro M _ _ _ _ hM
+   apply AddCommGrpCat.isZero_iff_subsingleton.mpr
+-  let e := IntegralComparison.homologyIso (TopCat.of M) 2
++  let e := OMA.SurfaceHomologyH2.IntegralComparison.homologyIso (TopCat.of M) 2
+   have inj := (AddCommGrpCat.mono_iff_injective e.hom).mp inferInstance
+   refine ⟨fun a b => inj ?_⟩
+   exact (VanishTop.no_top (k := 0) M hM (e.hom a)).trans (VanishTop.no_top (k := 0) M hM (e.hom b)).symm
+--- a/HomologyH3.lean
++++ b/HomologyH3.lean
+@@ -181,5 +181,5 @@
+ 
+ end OMA.SphereLoops
+ 
+-theorem OMA.solution : OMA.R_PoincareConjecture_poincare_conjecture_variants_dimension_two_R1.H3 :=
++theorem OMA.SurfaceExclusions.sphereSimplyConnected : OMA.R_PoincareConjecture_poincare_conjecture_variants_dimension_two_R1.H3 :=
+   OMA.SphereLoops.sphere_simplyConnected
+--- a/SurfaceExclusionsH2.lean
++++ b/SurfaceExclusionsH2.lean
+@@ -1,5 +1,6 @@
+ import OMAReductions.R_PoincareConjecture_poincare_conjecture_variants_dimension_two_R1_H4_R4
+ import Mathlib
++import ClassificationOfSurfaces.LeanEval.ChallengeDeps
+ /-!
+ # Loop obstructions for the surface-classification polygons
+ 
+@@ -21,70 +22,6 @@
+ the exact statement. The definitions are from Lean Eval, via the
+ Apache-2.0 ClassificationOfSurfaces project at e3c7230fe78d7b056a415d9ecae6f77887046b32.
+ -/
+-/-
+-Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
+-Released under Apache 2.0 license as described in the file LICENSE.
+-Authors: ClassificationOfSurfaces contributors
+--/
+-
+-
+-
+-
+-/-
+-Benchmark statements for topological classification of compact connected surfaces with boundary.
+-
+-The representative surface in each homeomorphism class is obtained by
+-gluing certain arcs in the boundary of the unit disc.
+-
+-Reference: Jean Gallier & Dianna Xu, *A Guide to the Classification Theorem for Compact Surfaces*,
+-Definition 6.5, Lemma 6.1, Theorem 6.1.
+-https://www.cis.upenn.edu/~jean/surfclassif-root.pdf
+--/
+-
+-namespace Complex
+-
+-/-- The closed unit disc in the complex plane. -/
+-abbrev ClosedUnitDisc : Type := Metric.closedBall (0 : ℂ) 1
+-
+-/-- The boundary point exp(2πir) on the boundary of the closed unit disc in the complex plane. -/
+-noncomputable def ClosedUnitDisc.bdyPtOfReal (r : ℝ) : ClosedUnitDisc :=
+-  ⟨r.fourierChar, r.fourierChar.2.le⟩
+-
+-end Complex
+-
+-namespace LeanEval.Topology.ClassificationOfSurfaces
+-
+-open Complex Set
+-
+-/-- The representative orientable surface homeomorphic to a closed orientable genus `p`
+-surface with `n` discs removed, obtained by identifying the boundary of a disc in the pattern
+-`a₁b₁a₁⁻¹b₁⁻¹⋯aₚbₚaₚ⁻¹bₚ⁻¹c₁h₁c₁⁻¹⋯cₙhₙcₙ⁻¹`. -/
+-inductive OrientableRel (p n : ℕ) : ClosedUnitDisc → ClosedUnitDisc → Prop
+-  | a (x : Icc (0 : ℝ) 1) (i : Fin p) : OrientableRel p n
+-      (.bdyPtOfReal <| (4 * i + x) / (4 * p + 3 * n))
+-      (.bdyPtOfReal <| (4 * i + 3 - x) / (4 * p + 3 * n))
+-  | b (x : Icc (0 : ℝ) 1) (i : Fin p) : OrientableRel p n
+-      (.bdyPtOfReal <| (4 * i + 1 + x) / (4 * p + 3 * n))
+-      (.bdyPtOfReal <| (4 * i + 4 - x) / (4 * p + 3 * n))
+-  | c (x : Icc (0 : ℝ) 1) (i : Fin n) : OrientableRel p n
+-      (.bdyPtOfReal <| - (3 * i + x) / (4 * p + 3 * n))
+-      (.bdyPtOfReal <| - (3 * i + 3 - x) / (4 * p + 3 * n))
+-
+-/-- The representative non-orientable surface homeomorphic to a direct sum of `p` projective
+-planes with `n` discs removed, obtained by identifying the boundary of a disc in the pattern
+-`a₁a₁⋯aₚaₚc₁h₁c₁⁻¹⋯cₙhₙcₙ⁻¹`. -/
+-inductive NonOrientableRel (p n : ℕ) : ClosedUnitDisc → ClosedUnitDisc → Prop
+-  | a (x : Icc (0 : ℝ) 1) (i : Fin p) : NonOrientableRel p n
+-      (.bdyPtOfReal <| (2 * i + x) / (2 * p + 3 * n))
+-      (.bdyPtOfReal <| (2 * i + 1 + x) / (2 * p + 3 * n))
+-  | c (x : Icc (0 : ℝ) 1) (i : Fin n) : NonOrientableRel p n
+-      (.bdyPtOfReal <| -(3 * i + x) / (2 * p + 3 * n))
+-      (.bdyPtOfReal <| -(3 * i + 3 - x) / (2 * p + 3 * n))
+-
+-
+-
+-end LeanEval.Topology.ClassificationOfSurfaces
+-
+ noncomputable section
+ open Topology Set
+ open Complex LeanEval.Topology.ClassificationOfSurfaces
+@@ -433,7 +370,7 @@
+ 
+ open OMA.SurfacePolygons
+ 
+-theorem OMA.solution : OMA.R_PoincareConjecture_poincare_conjecture_variants_dimension_two_R1_H4_R4.H2 := by
++theorem OMA.SurfaceExclusions.loopExclusions : OMA.R_PoincareConjecture_poincare_conjecture_variants_dimension_two_R1_H4_R4.H2 := by
+   let D := Metric.closedBall (0 : ℂ) 1
+   let z (t : ℝ) : D := ⟨Real.fourierChar t, (Real.fourierChar t).2.le⟩
+   let R (o : Bool) (p n : ℕ) (u v : D) :=
+--- a/SurfaceExclusionsH3.lean
++++ b/SurfaceExclusionsH3.lean
+@@ -628,6 +628,6 @@
+ 
+ end OMA.Disc
+ 
+-theorem OMA.solution :
++theorem OMA.SurfaceExclusions.diskExclusion :
+     OMA.R_PoincareConjecture_poincare_conjecture_variants_dimension_two_R1_H4_R4.H3 :=
+   OMA.Disc.main
