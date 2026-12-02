@@ -1,0 +1,14 @@
+import LightConeConformal
+
+#print axioms LightConeConformal.cone_equation_derivative
+#print axioms LightConeConformal.mem_ker_iff_radial
+#print axioms LightConeConformal.roundEquiv
+#print axioms LightConeConformal.quotientMetric_representatives
+#print axioms LightConeConformal.quotientMetric_pos
+#print axioms LightConeConformal.section_derivative
+#print axioms LightConeConformal.section_metric
+#print axioms LightConeConformal.action_hasDerivAt
+#print axioms LightConeConformal.sphereDiffeomorph
+#print axioms LightConeConformal.tangentInclusion_range
+#print axioms LightConeConformal.tangentInclusion_action
+#print axioms LightConeConformal.round_conformal

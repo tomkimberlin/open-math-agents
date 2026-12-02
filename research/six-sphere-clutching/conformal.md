@@ -1,0 +1,9 @@
+# Why the projective light cone carries the round conformal class
+
+This provides a worked answer to Question 2 of David C's MathOverflow post. It extends @witeg4's identification of the space of null lines with the sphere. Atiyah uses the light cone in §2, note 4, and describes its conformal structure in the opening paragraphs of §3. The calculation concerns that geometric assertion. The existence of an integrable complex structure on the six-sphere is a separate question. [MathOverflow question](https://mathoverflow.net/questions/253577/atiyahs-paper-on-complex-structures-on-s6) · [Atiyah, arXiv:1610.09366v2, pp. 4–5](https://arxiv.org/pdf/1610.09366v2#page=4)
+
+Write the Lorentz form as `L((x,t),(y,s)) = ⟨x,y⟩−ts` on `E × ℝ`. Every nonzero null vector has nonzero time coordinate. Its line has exactly one representative `(u,1)`, with `‖u‖=1`. Equivalently one can use positive rays on the future cone. With `E=ℝ⁷`, the normalized representatives are the standard smooth six-sphere.
+
+At `(u,1)`, differentiating the equation `L(z,z)=0` gives the hyperplane of `(v,t)` satisfying `⟨u,v⟩=t`. Its projection `(v,t) ↦ v−tu` maps onto the tangent space `u⊥`, kills exactly the radial line and identifies the Lorentz form on the quotient with the ordinary Euclidean inner product on `u⊥`. This is the round metric in the time-one section. In the section `u ↦ ρ(u)(u,1)` for smooth positive `ρ`, derivatives of `ρ` contribute only radial vectors. The pullback metric is exactly `ρ²` times the round metric. This identifies precisely what survives a change of representative.
+
+For a Lorentz isometry `A`, set `A(u,1)=(y,d)`. The normalized action is `u ↦ y/d`. Its time coordinate `d` stays nonzero on the entire unit sphere, and the map has analytic inverse induced by `A⁻¹`. Its differential multiplies the round inner product by `1/d²`. The verified statement holds in every finite dimension with positive ambient dimension and specializes to `O(7,1)` on `S⁶`.
