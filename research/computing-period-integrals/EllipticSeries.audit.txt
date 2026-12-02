@@ -1,0 +1,6 @@
+'MO332387.Elliptic.hasSum_centralBinom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO332387.Elliptic.sharp_truncation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO332387.Elliptic.truncation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO332387.Elliptic.rational_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO332387.Elliptic.quarter_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+
