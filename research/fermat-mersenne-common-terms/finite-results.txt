@@ -1,0 +1,12 @@
+j=2 proper Fermat-number divisor 825753601
+j=3 proper Fermat-number divisor 2634732075339197803231444993
+j=4 proper Mersenne-exponent divisor 19
+j=5 proper Mersenne-exponent divisor 79
+j=6 exponent fails the base-two Fermat test, low 32 residue bits 3206820825
+j=7 proper Mersenne-exponent divisor 19
+j=8 proper Mersenne-exponent divisor 4269217
+j=9 exponent fails the base-two Fermat test, low 32 residue bits 4069297605
+j=10 proper Mersenne-exponent divisor 19
+j=11 proper Mersenne-exponent divisor 79
+j=12 proper Mersenne-exponent divisor 7549
+j=13 proper Mersenne-exponent divisor 19

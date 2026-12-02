@@ -1,0 +1,23 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Formal Conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+OMAStatements/S_oeis_a281312.lean:28:8: warning: declaration uses `sorry`
+'A281312Source.fermat_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A281312Source.sourceInclusion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A281312Source.fourPower_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A281312Source.accepted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A281312Source.further_common_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A281312Source.commonTerms_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 6 axiom reports.
+'A281312PowerIndex.divisor19' depends on axioms: [propext]
+'A281312PowerIndex.divisor79' depends on axioms: [propext]
+'A281312PowerIndex.divisor7549' depends on axioms: [propext]
+'A281312PowerIndex.divisor53773' depends on axioms: [propext]
+'A281312PowerIndex.class_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A281312PowerIndex.excluded_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A281312PowerIndex.no_pair_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A281312PowerIndex.small_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A281312PowerIndex.extended_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A281312PowerIndex.extended_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A281312PowerIndex.surviving_common_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified the 11 additional sieve axiom reports.
