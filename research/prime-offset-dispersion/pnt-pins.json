@@ -1,0 +1,45 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "repositories": {
+    "pnt": {
+      "url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd.git",
+      "commit": "3853b4ba456ebf0d441e46c68df49231b5ec0d8a",
+      "citation": "Alex Kontorovich, Terence Tao, and contributors, Prime Number Theorem and More",
+      "citation_url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/3853b4ba456ebf0d441e46c68df49231b5ec0d8a/CITATION.cff",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/3853b4ba456ebf0d441e46c68df49231b5ec0d8a/LICENSE"
+    },
+    "architect": {
+      "url": "https://github.com/hanwenzhu/LeanArchitect.git",
+      "commit": "0f5bc0209ae02a7fb0cfe7d113d4094542cee221",
+      "citation": "Hanwen Zhu and contributors, LeanArchitect",
+      "citation_url": "https://github.com/hanwenzhu/LeanArchitect/tree/0f5bc0209ae02a7fb0cfe7d113d4094542cee221",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/hanwenzhu/LeanArchitect/blob/0f5bc0209ae02a7fb0cfe7d113d4094542cee221/LICENSE"
+    }
+  },
+  "target": "PrimeNumberTheoremAnd.Consequences",
+  "declaration": "pi_alt'",
+  "sources_sha256": {
+    "Architect": "68748939e82259728644095b343599593f38abe65c971c14f910445a44f4ecf6",
+    "Architect.Attribute": "1bce2337ed4de0e6e735819e89b4d35ad81c7e996e6cade79e8a9ef781dba314",
+    "Architect.Basic": "92ed89acca564cdfb0cb696a3c2e3b62a7ccca82cb6fca85d0f994ffd2b2cb60",
+    "Architect.CollectUsed": "921633f79fef58cf0d8540477785c4d9213608642685c21733dd3c61855d154d",
+    "Architect.Command": "8497d574c12414908829e8b25a96e0ce52c643bd48da66b678d1623db395696a",
+    "Architect.Content": "73de49bb499fc140dce470251e3f657368b788dca1659317e902f476ebb9556b",
+    "Architect.Load": "6ae5e51b0f041d4cba8da31e0d8ff96ffa8ae89bf6dc33d84d7c0349dc92bd34",
+    "Architect.Output": "ef52349573a02ff0714638fb47dfaf335c8c8a8c8b98192d3fc4d190ef4923d3",
+    "Architect.Tactic": "cd152524b774c063cb382171e00c3b7913c5757063f560b10f9009e79f37f08d",
+    "PrimeNumberTheoremAnd.Consequences": "75980163d37dae511c92af3afbe61ed103fc5265c8c13e776d3462d6a3a72fc5",
+    "PrimeNumberTheoremAnd.Defs": "64137811210c81187151a3d48ef170195cf36d58ea07a67ee61d1dc3212c82d0",
+    "PrimeNumberTheoremAnd.Fourier": "acddc3ebe3def62a3f0242d83ea5423dcbfdf26f540412adeeffea3c8212cdbe",
+    "PrimeNumberTheoremAnd.Mathlib.Algebra.Notation.Support": "e688bf925c2130b291c536d3b93b72c20e41ae95d530c90915921d75a6f52504",
+    "PrimeNumberTheoremAnd.Mathlib.Analysis.Asymptotics.Asymptotics": "c1cdb6bb509c6178bf17868c57e5b53721b87fb2774ef8562bc5945ffe5b11ae",
+    "PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.Basic": "7e3e2b8f84e6c170051a6474272455bed2432e6fddac5660072318b9b4eda7ec",
+    "PrimeNumberTheoremAnd.SmoothExistence": "e689045a2d7f92c71c68fda6aa69a89d4a8692187475ba432ed010f453110ea0",
+    "PrimeNumberTheoremAnd.Sobolev": "fe06e13fad5b47dbd324307ba246110515c4cb50f4c41d6cb15764fd53b1b8ef",
+    "PrimeNumberTheoremAnd.Wiener": "a00240666d0dda22bb1ad933adbf8cc7c427d56fdea45ba3a810601490c43dc3"
+  }
+}

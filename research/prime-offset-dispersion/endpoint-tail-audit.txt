@@ -1,0 +1,3 @@
+'PrimeShiftAggregate.Endpoint.tsum_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeShiftAggregate.Endpoint.summable_cube_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeShiftAggregate.Endpoint.normalized_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

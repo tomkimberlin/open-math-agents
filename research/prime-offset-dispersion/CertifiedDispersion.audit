@@ -1,0 +1,2 @@
+'PrimeShiftAggregate.arbitrarily_large_dispersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeShiftAggregate.arbitrarily_large_positive_dispersion' depends on axioms: [propext, Classical.choice, Quot.sound]

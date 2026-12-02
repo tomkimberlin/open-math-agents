@@ -1,0 +1,5 @@
+'PrimeShiftAggregate.log_scale_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeShiftAggregate.uniform_cdf_of_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeShiftAggregate.uniform_offsets_of_PNT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeShiftAggregate.uniform_offset_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeShiftAggregate.uniform_lower_offset_count' depends on axioms: [propext, Classical.choice, Quot.sound]

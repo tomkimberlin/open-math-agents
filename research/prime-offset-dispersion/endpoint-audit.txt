@@ -1,0 +1,6 @@
+'PrimeShiftAggregate.Endpoint.eventually_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeShiftAggregate.Endpoint.witness_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeShiftAggregate.Endpoint.good_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeShiftAggregate.Endpoint.sum_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeShiftAggregate.Endpoint.sum_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeShiftAggregate.Endpoint.finite_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

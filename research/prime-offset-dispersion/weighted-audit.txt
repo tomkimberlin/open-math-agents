@@ -1,0 +1,4 @@
+'PrimeShiftAggregate.abel_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeShiftAggregate.abs_abel_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeShiftAggregate.offset_weighted_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeShiftAggregate.inverse_cube_offset_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
