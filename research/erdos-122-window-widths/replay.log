@@ -1,0 +1,18 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Formal Conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Checking WindowFibers
+'Erdos122Windows.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Conventions
+'Erdos122Windows.literal_integer_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos122Windows.thin_avoids_all_integers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos122Windows.thin_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DensityGauge
+'Erdos122Windows.exists_slow_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos122Windows.density_window_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularWidths
+'Erdos122Windows.dyadic_width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos122Windows.clusters_of_fiber_spikes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Draft
+'Erdos122RealWidths.unrestricted_real_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 9 Lean axiom reports.
