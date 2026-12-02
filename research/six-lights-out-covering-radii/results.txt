@@ -1,0 +1,6 @@
+ 4x4   rank=12   quiet dimension= 4  fixed= 0  solutions=  16  minimizers= 12  lower=upper=  7  empty root box
+ 5x5   rank=23   quiet dimension= 2  fixed= 5  solutions=   4  minimizers=  4  lower=upper= 15  full-kernel average
+ 9x9   rank=73   quiet dimension= 8  fixed= 1  solutions= 256  minimizers= 64  lower=upper= 37  627 branches, 628 dual leaves
+11x11  rank=115  quiet dimension= 6  fixed= 9  solutions=  64  minimizers= 64  lower=upper= 65  full-kernel average
+16x16  rank=248  quiet dimension= 8  fixed= 0  solutions= 256  minimizers= 62  lower=upper=124  1630 branches, 1631 dual leaves
+29x29  rank=831  quiet dimension=10  fixed=53  solutions=1024  minimizers=256  lower=upper=443  645 branches, 646 dual leaves

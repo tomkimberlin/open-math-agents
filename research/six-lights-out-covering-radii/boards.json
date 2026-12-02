@@ -1,0 +1,198 @@
+[
+  {
+    "side": 4,
+    "minimum": 7,
+    "lamp_rows_hex": [
+      "0xb",
+      "0xb",
+      "0xc",
+      "0x7"
+    ],
+    "press_rows_hex": [
+      "0x8",
+      "0x7",
+      "0x9",
+      "0x4"
+    ]
+  },
+  {
+    "side": 5,
+    "minimum": 15,
+    "lamp_rows_hex": [
+      "0x4",
+      "0x1f",
+      "0x4",
+      "0xe",
+      "0x1f"
+    ],
+    "press_rows_hex": [
+      "0x7",
+      "0xe",
+      "0xd",
+      "0x1b",
+      "0x3"
+    ]
+  },
+  {
+    "side": 9,
+    "minimum": 37,
+    "lamp_rows_hex": [
+      "0x21",
+      "0x8d",
+      "0x99",
+      "0x119",
+      "0x117",
+      "0x139",
+      "0x9d",
+      "0x8f",
+      "0xce"
+    ],
+    "press_rows_hex": [
+      "0x139",
+      "0x1f6",
+      "0x155",
+      "0x3a",
+      "0x1f",
+      "0x103",
+      "0xa2",
+      "0x29",
+      "0x42"
+    ]
+  },
+  {
+    "side": 11,
+    "minimum": 65,
+    "lamp_rows_hex": [
+      "0x401",
+      "0x69e",
+      "0x199",
+      "0x141",
+      "0x104",
+      "0x7af",
+      "0x356",
+      "0x616",
+      "0x7ca",
+      "0x15",
+      "0x0"
+    ],
+    "press_rows_hex": [
+      "0x57f",
+      "0x13f",
+      "0x3f",
+      "0xf8",
+      "0xa",
+      "0x1e7",
+      "0x57f",
+      "0x78f",
+      "0x3f",
+      "0x1b",
+      "0xa"
+    ]
+  },
+  {
+    "side": 16,
+    "minimum": 124,
+    "lamp_rows_hex": [
+      "0x8001",
+      "0x3ffc",
+      "0x9ff8",
+      "0x3bff",
+      "0x63bf",
+      "0x7272",
+      "0x2a5e",
+      "0x799a",
+      "0xe261",
+      "0x9be2",
+      "0xd6c",
+      "0x1200",
+      "0x2",
+      "0x7",
+      "0x2",
+      "0x0"
+    ],
+    "press_rows_hex": [
+      "0xffff",
+      "0xffff",
+      "0xbffd",
+      "0xfffe",
+      "0xfbff",
+      "0xedbf",
+      "0xc993",
+      "0xf99d",
+      "0xc660",
+      "0x326c",
+      "0x1200",
+      "0x0",
+      "0x0",
+      "0x2",
+      "0x0",
+      "0x0"
+    ]
+  },
+  {
+    "side": 29,
+    "minimum": 443,
+    "lamp_rows_hex": [
+      "0x10000001",
+      "0x1febfffe",
+      "0x17c9fffe",
+      "0x1febfffe",
+      "0xbbffffe",
+      "0x11ffffe",
+      "0xbbffffe",
+      "0x1babeafb",
+      "0x1929ca73",
+      "0x1389eafb",
+      "0x55dcbba",
+      "0x93fa4d7",
+      "0x1d69ab10",
+      "0x1287fe39",
+      "0x17d54283",
+      "0x1c6c58f7",
+      "0xee1c559",
+      "0x12888f4c",
+      "0xee3bc00",
+      "0xebfaf68",
+      "0x1c9725c9",
+      "0x14090241",
+      "0x10044",
+      "0x1f87ee",
+      "0x10044",
+      "0x1c0301",
+      "0xe03",
+      "0x1c0301",
+      "0x80200"
+    ],
+    "press_rows_hex": [
+      "0x1fffffff",
+      "0x1fffffff",
+      "0xfebffff",
+      "0x1fffffff",
+      "0x1fffffff",
+      "0x1bbfffff",
+      "0x1fffffff",
+      "0x1fffffff",
+      "0xbabeafa",
+      "0x1fffffff",
+      "0x17ddffff",
+      "0x92acbbb",
+      "0x1086238",
+      "0x17dff7ff",
+      "0x7fff",
+      "0xa0a82",
+      "0x1c773dcf",
+      "0x449176d",
+      "0x82",
+      "0xaaaaaaa",
+      "0x14150541",
+      "0x80200",
+      "0x0",
+      "0x90244",
+      "0x0",
+      "0x80200",
+      "0x401",
+      "0x80200",
+      "0x0"
+    ]
+  }
+]
