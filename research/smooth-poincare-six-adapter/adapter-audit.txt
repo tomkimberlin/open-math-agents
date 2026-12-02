@@ -1,0 +1,6 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+FormalConjectures/Millennium/Poincare.lean compiled in 4.2 s
+OMAReductions/R_PoincareConjecture_poincare_conjecture_variants_smooth_known_cases_R1.lean compiled in 6.9 s
+OneSphereCompactH1.lean compiled in 44.3 s
+SixBridge.lean compiled in 5.5 s
+Standard axiom audit: OMA.PoincareSix.smooth_poincare_six_of_closed_classification

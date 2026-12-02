@@ -1,0 +1,49 @@
+{
+  "formal_conjectures": {
+    "repo": "https://github.com/google-deepmind/formal-conjectures.git",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "files": {
+      "FormalConjectures/Millennium/Poincare.lean": {
+        "path": "FormalConjectures/Millennium/Poincare.lean",
+        "sha256": "19215b7eb592990765a114d2f5622434dc4a656e379aed31f2b785c57b2e337d"
+      }
+    }
+  },
+  "oma": {
+    "repo": "https://github.com/lefttosolve2/open-math-agents.git",
+    "commit": "3e75fae8411eb591585063c34d4fb4ec5b1dbcbe",
+    "files": {
+      "OMAReductions/R_PoincareConjecture_poincare_conjecture_variants_smooth_known_cases_R1.lean": {
+        "path": "reductions/PoincareConjecture.poincare_conjecture.variants.smooth_known_cases.R1.lean",
+        "sha256": "a0d7e0246fd117b7972bb581efd5eafacf906e90f217061dc8458ee2865591b7"
+      },
+      "OneSphereCompactH1.lean": {
+        "path": "proofs/PoincareConjecture.poincare_conjecture.variants.smooth_known_cases.R1.H1.lean",
+        "sha256": "0d482f0662cb6f165417d44f91c72c126ab6e6456f1d7ea801bdcf3a9cc2a592"
+      }
+    }
+  },
+  "lean": "leanprover/lean4:v4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "alexeev": {
+    "repo": "https://github.com/plby/lean-proofs.git",
+    "commit": "8822f7ddef30fadbd92e1c6ab4ed897af356af5e",
+    "lean": "leanprover/lean4:v4.33.0",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "entry": "Wikipedia.SmoothSixDPoincare.Diffeomorphism",
+    "closure_modules": 8547,
+    "closure_source_bytes": 39002658,
+    "git_blob_manifest_sha256": "628a41eaffed2e7697d195431157a41f9ebb89c1e4cc7391e6b746689fced94f",
+    "files": {
+      "src/latest/Wikipedia/SmoothSixDPoincare/Diffeomorphism.lean": "a285bb2cf1173ef154a6b0cdf059798b47c4a0fac2a8cd7e1c5c3775c9748fe4",
+      "src/latest/Wikipedia/SmoothSixDPoincare/Statement.lean": "eb23c0c4155a4351fb80fee5d61f97294fd7903e733e5dc6205c19ad86001115",
+      "src/latest/Wikipedia/SmoothSixDPoincare/TheoremA.lean": "9559b99560907f256f89ca76170563869e461b7d0ef3b971eecb16b0a98a0268",
+      "src/latest/Wikipedia/NoExoticSixSphere/SmoothModelRigidity.lean": "c4851b3f706d75440da0b3aecc9f473d11397fce96771dfb93cd545c1388bd8a",
+      "src/latest/ComparatorChallenges/Wikipedia/SmoothSixDPoincare.json": "19b7d173477b75067ebe87fb2f6ed747a64c6b610ccce21c001df8e9d59ca0aa",
+      "src/latest/lean-toolchain": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b",
+      "src/latest/lake-manifest.json": "88334cc96de4bd0451f5202cfe9d5c44012440fc74bab93a1f2651420cebda17"
+    }
+  },
+  "adapter_sha256": "62d602e9234c1bb1a9cc538e96f375f4a2e583975e06f7c6e268716601045bd6"
+}

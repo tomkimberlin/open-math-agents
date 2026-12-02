@@ -1,0 +1,14 @@
+{
+  "entry": "Wikipedia.SmoothSixDPoincare.Diffeomorphism",
+  "modules": 8547,
+  "source_bytes": 39002658,
+  "external_imports": 663,
+  "subtrees": {
+    "HomotopyGroupsOfSpheres": 681,
+    "HopfProblem": 4471,
+    "NoExoticSixSphere": 2514,
+    "SmoothSixDPoincare": 881
+  },
+  "git_blob_manifest_sha256": "628a41eaffed2e7697d195431157a41f9ebb89c1e4cc7391e6b746689fced94f",
+  "flagged_source_tokens": {}
+}
