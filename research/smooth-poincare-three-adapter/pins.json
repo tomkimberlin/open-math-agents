@@ -1,0 +1,68 @@
+{
+  "formal_conjectures": {
+    "repo": "https://github.com/google-deepmind/formal-conjectures.git",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "files": {
+      "FormalConjectures/Millennium/Poincare.lean": {
+        "path": "FormalConjectures/Millennium/Poincare.lean",
+        "sha256": "19215b7eb592990765a114d2f5622434dc4a656e379aed31f2b785c57b2e337d"
+      }
+    }
+  },
+  "oma": {
+    "repo": "https://github.com/lefttosolve2/open-math-agents.git",
+    "commit": "3e75fae8411eb591585063c34d4fb4ec5b1dbcbe",
+    "files": {
+      "OMAReductions/R_PoincareConjecture_poincare_conjecture_variants_smooth_known_cases_R3.lean": {
+        "path": "reductions/PoincareConjecture.poincare_conjecture.variants.smooth_known_cases.R3.lean",
+        "sha256": "8b152da2d6a6c406d6af26f88112abcab95fdd4339e5f9f94d75d30634d69dc3"
+      },
+      "OMAReductions/R_PoincareConjecture_poincare_conjecture_variants_smooth_known_cases_R1.lean": {
+        "path": "reductions/PoincareConjecture.poincare_conjecture.variants.smooth_known_cases.R1.lean",
+        "sha256": "a0d7e0246fd117b7972bb581efd5eafacf906e90f217061dc8458ee2865591b7"
+      },
+      "OMAReductions/R_PoincareConjecture_poincare_conjecture_R3.lean": {
+        "path": "reductions/PoincareConjecture.poincare_conjecture.R3.lean",
+        "sha256": "38b7874e924e0afec56363dd644c8e2c4d506890938d4cad7c83bbf8b280b298"
+      },
+      "OneSphereCompactH1.lean": {
+        "path": "proofs/PoincareConjecture.poincare_conjecture.variants.smooth_known_cases.R1.H1.lean",
+        "sha256": "0d482f0662cb6f165417d44f91c72c126ab6e6456f1d7ea801bdcf3a9cc2a592"
+      }
+    }
+  },
+  "geometry": {
+    "repo": "https://github.com/qinz1yang/differential-geometry.git",
+    "commit": "7a48598d35109aa99d1cc678e2724c213cdf4ff3",
+    "files": {
+      "DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Skeleton/PoincareEndgame.lean": {
+        "path": "DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Skeleton/PoincareEndgame.lean",
+        "sha256": "aaeb0b9286abf1a79a52eef01891355a126f316c33aa96e9b9d3feafc96775b7"
+      },
+      "DifferentialGeometry/Analysis/Sobolev/Tensor/PartitionOfUnity/ReverseZerothOrderBound.lean": {
+        "path": "DifferentialGeometry/Analysis/Sobolev/Tensor/PartitionOfUnity/ReverseZerothOrderBound.lean",
+        "sha256": "f38849397fc3d75b0df2d470042fd2e49f224cb7d4a0fa4710332f44308c961d"
+      },
+      "lean-toolchain": {
+        "path": "lean-toolchain",
+        "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "lakefile.toml": {
+        "path": "lakefile.toml",
+        "sha256": "2a5404369d027bb8288a5842e185e430703c6816d19886cda2919a900a7ce548"
+      },
+      "lake-manifest.json": {
+        "path": "lake-manifest.json",
+        "sha256": "660ee55ac9deabd7be914399979d694405eca813cec1065a551de12711a92264"
+      }
+    },
+    "tag": "v0.1.3",
+    "endpoint_closure": {
+      "module_count": 11349,
+      "git_blob_manifest_sha256": "c1bbe18150ae1ac32a82cfea02b7e999bb858f7e1fe1b74bdb2adb7087592ac8"
+    }
+  },
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+}

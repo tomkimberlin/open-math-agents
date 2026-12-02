@@ -1,0 +1,16 @@
+@MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal : ∀ {α : Type u_1} {ε : Type u_2} {m0 : MeasurableSpace α}
+  {p : ENNReal} [inst : ENorm ε] {μ : MeasureTheory.Measure α},
+  p ≠ 0 → p ≠ ⊤ → ∀ {f : α → ε}, MeasureTheory.eLpNorm f p μ = (∫⁻ (x : α), ‖f x‖ₑ ^ p.toReal ∂μ) ^ (1 / p.toReal)
+@DifferentialGeometry.Analysis.Sobolev.Tensor.tensorPouSobolevHsNorm_zero_toReal_le_norm : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [NeZero (Module.finrank ℝ E)] {H : Type u_2} [inst_4 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type u_3}
+  [inst_5 : TopologicalSpace M] [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M] [CompactSpace M]
+  [I.Boundaryless] [inst_10 : T2Space M] [inst_11 : SigmaCompactSpace M]
+  (g : DifferentialGeometry.SmoothRiemannianMetric I M) (r s : ℕ),
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (T : DifferentialGeometry.Integral.L2.SmoothCcTensor g r s),
+        (DifferentialGeometry.Analysis.Sobolev.Tensor.tensorPouSobolevHsNorm g 0 T).toReal ≤ C * ‖T‖
+'DifferentialGeometry.Analysis.Sobolev.Tensor.tensorPouSobolevHsNorm_zero_toReal_le_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

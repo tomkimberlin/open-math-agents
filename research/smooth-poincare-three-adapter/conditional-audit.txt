@@ -1,0 +1,11 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+OMA.PoincareAssembly.smooth_three_of_compact_recognition : (∀ (M : Type) [inst : TopologicalSpace M]
+    [inst_1 : ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 3))) (↑⊤) M] [T2Space M] [CompactSpace M]
+    [ConnectedSpace M] [SimplyConnectedSpace M],
+    Nonempty
+      (Diffeomorph (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 3)))
+        (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 3))) M ↑OMA.PoincareAssembly.ThreeSphere ↑⊤)) →
+  PoincareConjecture.SmoothConjectureFor 3
+'OMA.PoincareAssembly.smooth_three_of_compact_recognition' depends on axioms: [propext, Classical.choice, Quot.sound]
